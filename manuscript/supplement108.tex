@@ -1,0 +1,951 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,array,enumitem,xurl}
+\usepackage[round,authoryear]{natbib}
+\usepackage{xcolor}
+\usepackage{xr-hyper}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{needspace}
+\usepackage{caption,graphicx,placeins}
+\captionsetup{font=small,labelfont=bf,skip=7pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.18}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\M}{\mathbb{M}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\EUR}{\textnormal{EUR}}
+
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\pos}[1]{\left[#1\right]^+}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Real options with endogenous technical expiry}
+\fancyhead[R]{\small Supplement}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+\hypersetup{pdftitle={Real options with endogenous technical expiry},pdfauthor={Andrea Molent},pdfsubject={Finite-horizon real options, expiry-cohort control and validated hybrid approximation}}
+
+\externaldocument[][nocite]{manuscript108}
+\title{Supplementary material to\\ Real options with endogenous technical expiry:\\ a hybrid numerical approach to LPG conversion}
+\author{Andrea Molent\thanks{Dipartimento di Scienze Economiche e Statistiche,
+Universit\`a degli Studi di Udine, Udine, Italy.
+Email: \texttt{andrea.molent@uniud.it}.
+ORCID: \texttt{0000-0002-0887-826X}.}}
+\date{}
+\begin{document}\maketitle
+This supplement provides the detailed proofs, numerical diagnostics and supporting evidence for the article. References to sections, equations and results in the main text use the article's numbering.
+{\setcounter{tocdepth}{1}\small\setlength{\parskip}{0pt}\tableofcontents}\clearpage
+\appendix
+\renewcommand{\thetable}{S.\arabic{table}}
+\renewcommand{\thefigure}{S.\arabic{figure}}
+\renewcommand{\theequation}{S.\arabic{equation}}
+\section{A conditional localization argument}\label{app:localization}
+Fix a finite cap $H_*>0$ on gross operating savings and replace $g$ with
+$g_{H_*}=\min(S^+,H_*)-M_t$, where $M_t$ denotes incremental maintenance.
+Let $F_{H_*}$ be the optimal value of this capped problem. For either a fixed decision calendar or the continuous-time problem,
+\[
+0\le F-F_{H_*}\le
+\E\int_0^T D_{0,s}(S_s^+-H_*)^+\,ds.
+\]
+The bound holds uniformly over admissible strategies because the active indicator never exceeds one. Under the exact moment bound established in the article, the right-hand side tends to zero by dominated convergence. This argument separates truncation of the unbounded positive fuel-saving payoff from truncation of the numerical state space.
+
+The following conditions provide a sufficient route to the fixed-calendar limit. Let $h_m\downarrow0$ be the propagation step, and allow the state grids and caps to depend on $m$. The conditions below must hold uniformly on every compact set of initial states:
+\begin{enumerate}[label=\alph*)]
+\item the maximum CIR grid spacing $\Delta_{v,m}$ tends to zero with
+$\Delta_{v,m}^2/h_m\to0$; the variance cap tends to infinity, and the
+pruning threshold $\tau_m$ satisfies
+$(K_{V,m}+1)\tau_m v_{\max,m}^2=o(h_m)$ (zero pruning is also admissible);
+probability evaluation errors, if included, must preserve the requisite
+local moment and tail bounds;
+\item the grouped integrated-variance law is nonnegative and its first and
+second moments differ from the exact CIR integral moments by $o(h_m)$ and
+$o(h_m^2)$, respectively, uniformly on compact sets;
+\item $\Delta_{x,m},\Delta_{y,m}\to0$ with bounded aspect ratio, the
+monotone-stencil inequalities hold, and any additional variance from the
+one-sided drift fallback is $o(h_m)$;
+\item the log-price domain expands to $\mathbb R^2$, and the combined
+boundary-clipping, FFT-tail and roundoff errors vanish in the one-step
+operator at $o(h_m)$ on the relevant test-function class;
+\item the OU rate-grid spacing tends to zero, its cap expands, its first
+two conditional increment moments agree with those of the OU process up to
+$o(h_m)$ locally uniformly, the maximum possible conditional jump on
+compact states tends to zero, and the fitted discrete shifts converge
+uniformly on the time intervals under consideration to the deterministic
+Hull--White shift $\phi(t)$ (or converge in the time-integrated sense);
+\item the auxiliary state chains satisfy compact containment on $[0,T]$,
+uniformly for initial states in compact sets. For the discounted block
+kernels assume uniform integrability against the growth envelope of
+Proposition~\ref{prop:fixed-calendar-convergence}, together with a common
+value envelope and convergence of the conditional discounted trapezoidal
+sources. These assumptions can be replaced by sufficient uniform pathwise
+moment estimates for discount factors and running rewards.
+\end{enumerate}
+Here is a verification of the local CIR endpoint requirements in
+Proposition~\ref{prop:energy-consistency} for the ideal projection and
+pruning rule under item (a). For the exact endpoint $W$ from initial
+$v\leq R$, the conditional CIR moments give the stated infinitesimal mean
+and second moment. Moreover $\E|W-v|^4=O_R(h^2)$ by the fourth-moment
+inequality for stochastic integrals and bounded CIR moments on bounded
+intervals. Once $v_{\max,m}>R+1$, clipping to the upper cap can only reduce
+$|W-v|$; its errors in the first two increment moments are bounded by a
+constant times $\E|W-v|^4$. Stochastic rounding inside the cap preserves
+the clipped mean, adds at most $\Delta_{v,m}^2/4$ to the variance, and its
+fourth centred moment is bounded by
+$8(\E|W-v|^4+\Delta_{v,m}^4)=O_R(h_m^2)$.
+Pruning removes total mass at most $(K_{V,m}+1)\tau_m$ and replaces it by
+a two-point law on the adjacent nodes bracketing its mean. This preserves
+the mean and cannot increase the expectation of the convex function
+$w\mapsto|w-v|^4$: the piecewise-linear interpolation of this convex function
+on the grid is convex, and Jensen's inequality applies to the removed law.
+The absolute second-moment change is at most
+$(K_{V,m}+1)\tau_m(v_{\max,m}+R)^2=o(h_m)$. Thus the local CIR conditions
+hold in exact arithmetic, including at zero. Item (b) then gives
+$I_h/h\to v$ in $L^2$, and Proposition~\ref{prop:energy-consistency}
+establishes energy generator consistency subject to the remaining local
+operator conditions.
+
+For the OU block write $a_h=e^{-\kappa_rh}$ and
+$B_h=(1-a_h)/\kappa_r$. Let $\beta_h$ be the covariance of the OU
+endpoint and its time integral divided by the endpoint variance, and let
+$R_h$ be the conditional variance of the integral. The factor
+\[
+ d_h(z,z')=\exp\{-hs_n-B_hz-\beta_h(z'-a_hz)+R_h/2\}
+\]
+uses the exact Gaussian conditional-integral formula evaluated at the
+\emph{discrete} endpoint $z'$; it is not an exact transition of the continuous
+OU process. The covariance formulas give
+$B_h=h+O(h^2)$, $\beta_h=h/2+O(h^2)$ and $R_h=O(h^3)$.
+With uniformly vanishing conditional jumps on compact sets, and locally
+uniform shift convergence, $d_h(z,z')=1-h(\phi(t_n)+z)+o(h)$ uniformly on
+such transitions. Taylor expansion using the matched OU moments gives its generator on smooth
+compactly supported tests. Under the locally uniform shift assumption,
+independence of the energy and rate blocks gives the limiting one-step
+discounted generator in $(v,z,x,y)$ coordinates,
+\[
+\mathcal G_t f=\mathcal L_E f-\kappa_r z f_z
+ +\tfrac12\sigma_r^2f_{zz}-(\phi(t)+z)f.
+\]
+For the global passage, the positive auxiliary chains, local infinitesimal moments, Lindeberg condition, OU jump condition and compact containment allow us to use the standard localized martingale-problem argument (\citealp{kushnerDupuis,ethierKurtz}). The limiting diffusion has a unique law. The CIR equation is pathwise unique on $[0,\infty)$; conditional on its path, the price equations and the independent OU equation also have unique solutions. The limiting process has continuous paths. For a fixed block the product of
+bridge weights converges to the continuous discount factor along convergent
+rate paths: the $B_h z$ sum is a Riemann sum, the sum of the $\beta_h$
+terms telescopes up to $\beta_h(1-a_h)\sum z$, and the $R_h$ terms vanish.
+The shift contribution converges by assumption. Localization and the
+uniform discounted tail and source hypotheses in item (f) permit passage
+from bounded continuous tests to the required block expectations. In
+particular, local uniform block convergence follows by applying the same
+argument to every convergent sequence of starting states in a compact set.
+This argument is for the ideal positive chains. Numerical FFT or other
+perturbations require additional accumulated-error control, as in
+Lemma~\ref{lem:bellman-stability}; local consistency alone is insufficient.
+
+These conditions apply to a family of increasingly fine schemes. We do not claim that they hold automatically for the finite production configuration. In that calculation, the variance cap is $v_{\max}=48$, the log-price half-width is 3.6, the rate cap is six standard deviations, the pruning threshold is $10^{-10}$ and the FFT tail target is $10^{-14}$. A convergence proof for the uncapped model would require the relevant caps to expand and the combined pruning and FFT errors to vanish at the stated rates. The production results are therefore supported by the reported diagnostics and grid-refinement experiments, not by an unconditional asymptotic convergence theorem.
+
+For the capped problem, all value functions have a common bound of the form
+$C(H_*)e^{C|z|}$ under the stated discount-moment assumptions, since the
+capped gross flow and deterministic costs are bounded. For convergent
+starting states, split successor expectations into compact-state and
+complementary events. On the compact, weak convergence and continuity give
+convergence of the capped sources and successor values; on the complement,
+compact containment and uniform integrability make the contribution
+uniformly negligible. Backward induction and continuity of maximum then
+yield convergence of the capped fixed-calendar values. Taking the numerical
+limit first and then $H_*\to\infty$ recovers the uncapped fixed-calendar
+value by the preceding localization bound. The exact-model cessation-calendar limit with fixed installation dates is
+subsequent and is covered by Theorem~\ref{thm:calendar}. This is a
+conditional sequential-limit argument, not an uncapped joint-mesh error
+estimate for the production solver.
+
+\subsection{Finite-grid integrated-variance feasibility audit}\label{app:bridge-audit}
+To complement the transform diagnostics, we reconstructed the root and regular
+Three-bridge cubatures using the archived source modules and unrounded F0/F1
+parameters. The settings were $h=1/6$, $v_0=1$, $v_{\max}=48$,
+$L_{\mathrm{int}}=64$, pruning threshold $10^{-10}$, the bridge residual
+rule and the two production variance-grid resolutions. No price FFT,
+Bellman recursion or Monte Carlo simulation was performed. For each row we
+checked the feasibility flags of the mixed-moment solver and the subsequent
+grouped second-moment correction, and evaluated the moments directly from
+$\sum_\ell I_\ell A_\ell$ and $\sum_\ell I_\ell^2 A_\ell$.
+Table~\ref{tab:bridge-audit} includes both the root row and all $K_V+1$
+regular rows. All 152 rows passed both feasibility checks. The largest
+absolute endpoint-mass discrepancy was approximately $2.8\times10^{-17}$.
+\begin{table}[htbp]
+\centering\small
+\caption{Reconstructed Three-bridge row diagnostics. Feasibility counts are
+numbers of successful rows; errors are maxima over the indicated rows.
+The covariance error is absolute and the other two moment errors are relative.}
+\label{tab:bridge-audit}
+\begin{tabular}{lrrrrrr}
+\toprule
+Fit & $K_V$ & Covariance & Grouping & Mean & Second moment & Cov. error\\
+\midrule
+F0 & 24 & 26/26 & 26/26 & $3.3\,10^{-16}$ & $6.7\,10^{-16}$ & $2.4\,10^{-14}$\\
+F0 & 48 & 50/50 & 50/50 & $2.2\,10^{-16}$ & $7.8\,10^{-16}$ & $1.3\,10^{-14}$\\
+F1 & 24 & 26/26 & 26/26 & $4.4\,10^{-16}$ & $4.4\,10^{-16}$ & $2.3\,10^{-14}$\\
+F1 & 48 & 50/50 & 50/50 & $2.2\,10^{-16}$ & $4.4\,10^{-16}$ & $3.5\,10^{-14}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+These are finite-precision checks of the reconstructed grouped cubature, not
+bitwise comparisons against remote exported binaries, and do not imply that
+its CIR endpoint distribution is exact or that its asymptotic refinement
+conditions hold. The row-level results, reconstruction script and source
+hashes accompany the research archive. This evidence does not supersede the
+less favourable CIR transform diagnostics.
+
+\section{Weak duality under the simulated law}\label{app:dual}
+For any fixed nonanticipative feasible policy $\alpha$, write its total discounted reward as $\mathcal R_h(\alpha,\omega)$. Let $\mathcal U^{\rm ad}$ denote the admissible policies and $\mathcal U^{\rm rel}$ the relaxed feasible mode sequences. The discounted sum of the action-specific centred increments defined in Section~\ref{sec:policyvalidation} is $Z_h(\alpha,\omega)$. Under the stated conditional independence and integrability assumptions, $\E^{\M_h}Z_h(\alpha,\omega)=0$ for every $\alpha\in\mathcal U^{\rm ad}$. Provided the relaxed supremum is measurable and integrable, containment of the feasible classes gives
+\[
+\sup_{\beta\in\mathcal U^{\rm rel}}\{\mathcal R_h(\beta,\omega)-Z_h(\beta,\omega)\}
+\geq \mathcal R_h(\alpha,\omega)-Z_h(\alpha,\omega).
+\]
+Taking expectations and then the supremum over admissible policies yields $U_h\geq V_h(s)$, where $U_h$ is the expectation of the relaxed supremum. Consequently $0\leq V_h(s)-L_h\leq U_h-L_h$. The same argument applies separately to the initial-action restrictions. These are inequalities between expectations under $\M_h$; finite Monte Carlo samples need not preserve their ordering, and they imply no bound relative to the exact diffusion without further simulation-error control.
+
+\FloatBarrier
+\section{Additional empirical diagnostics}\label{app:empirical}
+\subsection{Earlier descriptive and specification diagnostics}
+% Source: session20 report and stationarity.csv, increment_regimes.csv, break_bootstrap.csv, window_fits.csv.
+The earlier matched weekly sample, ending on 26 October 2026, contains 1,099 common Monday observations. We do not interpolate missing weeks. The monthly sample through October contains 353 observations. Annualised monthly standard deviations of log changes, together with the petrol--LPG correlations, are approximately 15.9\%, 10.4\% and .494 in 2015--19; 27.7\%, 13.4\% and .599 in 2020--22; and 20.0\%, 12.5\% and .372 from 2023 onwards. These are sample statistics, not the instantaneous diffusion parameters in the fitted model. The archived ADF, KPSS and Engle--Granger tests depend on the sample window and deterministic specification. For example, the recent ADF $p$-values are about .479 for petrol and .00766 for LPG. The evidence does not establish a stable cointegrating relation. Recent weekly increments, calculated under zero log drift, also show high excess kurtosis: approximately 13.72 for petrol and 22.66 for LPG. The block-bootstrap moment scans do not identify stable, permanent regimes.
+
+The exploratory scan compares the first two moments of monthly log changes. Each candidate break must leave at least 36 observations on either side. We use 3,000 circular block-bootstrap replications and block lengths of 6, 12 and 24 months. Across the 18 combinations of starting date, raw or 1/99-percentile winsorised series and block length, no maximum-scan $p$-value is below .05. For the raw series with block length 12, the $p$-values for starting dates in 1997, 2010 and 2015 are .339, .812 and .934. These are historical descriptive scans, including pre-2000 observations in the earliest window. They do not test for breaks in all latent-model parameters. We chose the recent calibration window during exploratory development to focus on current market conditions after comparing several periods. It was not selected using a prespecified change-point rule, and the evidence does not establish a permanent structural break. The full alternative-model and forecast results are retained in the research archive. The official Eurostat HICP snapshot has since been reconciled with the 358-month series used in the analysis. Bloomberg observations and the derived discount-curve inputs were accessed through the University of Udine's institutional subscription and will be attributed to Bloomberg in the public research repository.
+
+\subsection{Retrospective predictive and specification checks}
+Frozen-parameter retrospective forecasts favour P over SV in four matched comparisons. When the model is trained on 2015--21 and predicts 2022--26, the mean improvements in negative log score (SV minus P) are .01327 and .02299 for the two phases. When it is trained on 2020--22 and predicts 2023--26, the improvements are .12293 and .06579. Only the .12293 improvement has a nominal paired block-bootstrap interval that excludes zero: [.03919,.20821]. PL slightly outperforms P for one training window and phase. There is no independent holdout, and the windows were examined during model development.
+
+The retrospective forecasts use the $K=12$ filter. The variance posterior is updated sequentially, but the fitted parameters remain fixed. The paired circular block bootstrap uses 5,000 resamples of 13-pair blocks. It does not re-estimate parameters or adjust for multiple comparisons. We also perform a particle-based likelihood check at the fixed $K=24$ estimates. It uses 2,048 particles, 32 or 128 path subdivisions, two random seeds and a quadratic-exponential CIR approximation with Brownian coupling. Averaging the penalised scores from the two 128-subdivision runs gives SV-minus-P differences of 14.94 and 7.19. The completed PL, IL and AllL comparisons also favour P. The Full comparison is incomplete at 128 subdivisions. This check is neither a new optimisation nor an independent validation on new data.
+\begin{table}[htbp]\centering
+\caption{Retrospective prediction: mean negative log score of SV minus P and nominal paired block-bootstrap 95\% interval. Positive differences favour P.}\label{tab:emp-pred}
+\begin{tabular}{llrrr}\toprule
+Training&Prediction&Phase&Mean difference&Interval\\\midrule
+2015--21&2022--26&0&.01327&$[-.17491,.17895]$\\
+2015--21&2022--26&1&.02299&$[-.06400,.10892]$\\
+2020--22&2023--26&0&.12293&$[.03919,.20821]$\\
+2020--22&2023--26&1&.06579&$[-.02500,.16393]$\\\bottomrule
+\end{tabular}\end{table}
+
+\FloatBarrier
+\section{Detailed propagation benchmarks}\label{app:propagation}
+\subsection{Local transform diagnostics}
+For each phase, initial variance $v\in\{0,10^{-5},1\}$, and $q\in\{6,12\}$, the one-year transform $\mathbb E[\exp(u\Delta X+w\Delta Y+zV_1)]$ is compared with the affine reference, at
+\[
+(u,w,z)\in\{(1,0,0),(0,1,0),(1,-1,0),(1,1,-.3),(2,0,0),(0,0,-1),(0,0,0)\}.
+\]
+The 84 comparisons use 48 variance intervals, $L_{\mathrm{int}}=64$ and a variance cap of 48. Let $E$, $U$ and $G$ denote the affine reference, the ungrouped result and the grouped result. We report the relative errors $U/E-1$ and $G/E-1$, together with the additional grouping error $G/U-1$. The original tolerance is $10^{-4}$ in absolute relative error. Table~\ref{tab:cirmax} reports the largest absolute errors across the tested initial variances and transforms.
+
+For $q=6$, the largest ungrouped relative errors are about $0.09250\%$ in phase F0 and $0.09672\%$ in phase F1. Some transforms involving terminal variance therefore fail the original tolerance. The price-only moments are much more accurate. Increasing $q$ to 12 does not remove the variance-grid discrepancy; the largest relative error rises to about $0.11325\%$. A separate signed diagnostic from the same historical session did not produce a usable result, so we do not report it. These tests are neither uniform error bounds nor sufficient conditions for accurate optimal stopping. We do not change the original tolerance.
+
+\begin{table}[htbp]\centering
+\caption{Maximum absolute relative errors in the one-year transform diagnostics (percent). Price-only columns exclude terminal-variance tilts; grouping error is relative to the ungrouped result. The diagnostic tolerance for errors relative to the affine reference is $0.01\%$.}\label{tab:cirmax}
+\begin{tabular}{rrrrrr}\toprule
+Phase&$q$&Ungrouped&Grouped&Price-only grouped&Grouping\\\midrule
+0&6&0.092497&0.092497&0.000247&6.39e-07\\
+0&12&0.113248&0.113248&0.000600&9.77e-08\\
+1&6&0.096719&0.096719&0.000076&3.39e-07\\
+1&12&0.111908&0.111908&0.000201&5.83e-08\\
+\bottomrule\end{tabular}\end{table}
+
+\subsection{Forced cash-flow benchmarks}
+This diagnostic uses annual mileage of 15,000 km and fuel-consumption coefficients of 0.07 and 0.085 litres/km. It excludes residual petrol use, maintenance and capital expenditure. Define $A_P=15000(0.07)(1.22)$ and $A_G=15000(0.085)(1.22)$, and let $e_P$ and $e_G$ denote the nominal excises. For centred log prices $x$ and $y$, set
+\[
+f_t=e^{0.02t}(A_Pp_0e^{x_t}-A_Gg_0e^{y_t})+A_Pe_P-A_Ge_G,
+\quad f_t^-=(-f_t)^+.
+\]
+For each payoff $j\in\{f,f^-\}$, we compare the discounted trapezoidal sum
+\[
+J_h(j)=h\sum_{n=0}^{N}\omega_nP^r(0,t_n)\mathbb E[j_{t_n}].
+\]
+Here $h=1/q$, the endpoint weights are $\omega_0=\omega_N=1/2$, and all interior weights equal one. This factorisation uses independence between energy prices and interest rates.
+
+In the archived forward calculation, the state distribution is propagated with the transpose of the actual discrete energy operator, including the adjoint of boundary clipping. This calculation is not an independent benchmark. The independent reference uses the affine integrated-variance transform and conditional Gaussian payoffs, evaluated by Fourier-cosine and Gauss--Hermite quadrature (session 46). It is a high-resolution numerical reference, not an interval-certified exact value. Both methods use the same observation dates. We define absolute error as $|\widehat J-J_{\rm ref}|$ and relative error as this quantity divided by $|J_{\rm ref}|$. The tolerance is $0.02\%$ for the signed payoff, and both $1\%$ and EUR 3 for the negative-part payoff.
+
+All eight phase-0 comparisons pass on both the archived PC operator and the Ruche operator (145 price nodes per axis, 49 variance nodes, $q=6$, $L_{\rm int}=64$, half-width 3.6). Table~\ref{tab:forced77_recovered} reports the full set of Ruche comparisons.
+\begin{table}[htbp]\centering\caption{Forced-flow present values and absolute differences, F0, refined grid on Ruche. All values in EUR. Both criteria apply to the negative-part payoff.}\label{tab:forced77_recovered}
+\begin{tabular}{rllrrr}\toprule
+Years&Curve&Payoff&Reference&Discrete&Abs. error\\\midrule
+10&Flat 3\%&Signed&11074.9212&11074.9292&0.0080\\
+10&Flat 3\%&Negative&32.7211&32.9366&0.2155\\
+10&OIS&Signed&11078.7283&11078.7364&0.0081\\
+10&OIS&Negative&32.6544&32.8698&0.2154\\
+20&Flat 3\%&Signed&22291.3665&22289.4286&1.9379\\
+20&Flat 3\%&Negative&347.0173&347.5887&0.5713\\
+20&OIS&Signed&21967.3408&21965.4836&1.8572\\
+20&OIS&Negative&336.3392&336.9004&0.5612\\
+\bottomrule\end{tabular}\end{table}
+Across the two curves, including the flat 3\% curve, the largest relative error for the signed payoff is $0.008694\%$. For the negative-part payoff, the largest relative and absolute errors are $0.659657\%$ and EUR 0.571343. The largest absolute probability-mass discrepancy is $8.44\,10^{-15}$, and the minimum numerical mass is about $-3.00\,10^{-18}$. These are empirical floating-point diagnostics. The PC and Ruche operators have different binary hashes, so bitwise identity is not expected or required by the benchmark criteria. Comparing $q=6$ with $q=24$ changes signed present values by at most EUR 0.024661 and negative present values by EUR 0.010206 across the archived cases. This comparison also changes the COS and Gauss--Hermite resolutions (2048/32 versus 4096/48). It therefore does not isolate time-quadrature error. The tested policies are fixed policies, not adaptive optimal policies.
+
+\FloatBarrier
+\section{Simulation protocol and statistical interpretation}\label{app:simprotocol}
+\subsection{Simulation and policy evaluation protocol}
+The reference experiment uses annual decision dates. On a finer observation grid, we simulate exact CIR endpoints from the scaled noncentral chi-square distribution. We approximate integrated variance with a nonnegative trapezoidal sum based on still finer CIR endpoints. Conditional on integrated variance, the log-price increment is Gaussian with the model covariance. The independent OU endpoint and integrated rate are simulated jointly as Gaussian variables. The exact-model rate shift fits the initial curve; it differs from the discrete shift used by the numerical tree. We evaluate running rewards with a trapezoidal rule and charge action costs at the decision dates. Inner conditional simulations use the same approximate law and cash-flow quadrature.
+
+The later diagonal implementations use clipped multilinear interpolation of deterministic grid values and action margins, replacing the earlier nearest-node rules. The historical diagonal pilots construct entry and renewal margins from untruncated forced continuation. The production solver instead uses the truncated active values described in Section~\ref{sec:control}. The off-grid policy used in each validation must be stated explicitly. A replayed policy need not coincide with the exact production-grid interpolation to be admissible. Interpolation defines a fixed admissible policy or a candidate dual penalty; it does not establish optimality under the exact model.
+
+For each outer trajectory, index only the decision dates and let $N_d$ denote the terminal index. The relaxed recursion starts from $Z_{N_d}(m)=0$ and is given by
+\[
+Z_n(m)=\max_{a\in\mathcal A_n(m)}\{R_n(a)+d_n Z_{n+1}(j)-\Delta_n(a)\}.
+\]
+Here $d_n=D_{0,t_{n+1}}/D_{0,t_n}$, $R_n$ is in time-$t_n$ units, and $j$ is the deterministic successor mode. For each fixed action the nested average is unbiased conditional on the current state and independent of the realised future; adapted policies ignore artificial inner randomness. Therefore the discounted penalty has zero expectation. The implementation caches the same conditional draws for all actions at each state and date. The centring term is the sum of the sample mean operating reward (if active) and the sample mean discounted successor value. The deterministic action cost cancels from the penalty, and the retired mode has zero penalty. The relaxed sequence remains feasible in mode dynamics. Conditional initial buy/wait bounds must be formed separately, not by using future information to select the initial action. A paired difference across independent outer replicates has standard error equal to the sample standard deviation of that difference divided by the square root of the number of outer replicates. The reported normal intervals are asymptotic and refer to the approximate law only. Finite inner averaging can inflate the relaxed expectation by convexity.
+% Source: session42/PROOFS42.md; session49/diagonal_dual49.py; session50/diagonal_dual50.py; session53/dual53.py; session54/dual54.py; session56/dual56.py.
+
+\subsection{Statistical uncertainty and simulation bias}
+
+The policy used for the lower estimator is fixed independently of the outer evaluation sample. We distinguish sampling uncertainty from simulation-law error and policy suboptimality. Increasing the number of simulated paths reduces sampling uncertainty, but it does not correct a biased path discretisation or an invalid dual penalty.
+
+For paired outer replications, write the lower and upper path estimators as
+$\ell_i$ and $u_i$, and their difference as $g_i=u_i-\ell_i$.
+Under independent replications and finite second moments, a large-sample
+standard error for the estimated gap is $s_g/\sqrt{M}$, where $M$ is the number
+of replications and $s_g$ is their sample standard deviation. This paired
+calculation retains covariance between the estimators. It is not an exact
+finite-sample confidence guarantee, and must be adjusted if the sampling
+design does not produce independent replications.
+
+If one-sided statistical limits $\underline L_h$ and $\overline U_h$ satisfy
+$\Pr(\underline L_h\leq L_h)\geq1-\eta_L$ and
+$\Pr(U_h\leq\overline U_h)\geq1-\eta_U$, then the union bound gives simultaneous
+coverage of $V_h$ by $[\underline L_h,\overline U_h]$ of at least
+$1-\eta_L-\eta_U$. With asymptotic component intervals the resulting coverage
+statement is itself asymptotic. None of these intervals includes an unmeasured
+bias between $\M_h$ and $\Q$.
+
+A fixed-policy comparison under
+two simulation resolutions addresses discretisation effects without also
+changing the decision rule. Re-optimising the policy at each resolution mixes
+simulation and policy changes and must be reported as a different comparison.
+In particular, for a common feasible policy $\widehat\alpha$ under both
+laws, the decomposition
+\begin{align}
+ V(s)-J^{\Q}(\widehat\alpha;s)
+ &=\big[V(s)-V_h(s)\big]
+   +\big[V_h(s)-L_h\big] \notag\\
+ &\quad+\big[J^{\M_h}(\widehat\alpha;s)-J^{\Q}(\widehat\alpha;s)\big]
+ \label{eq:biasdecomp}
+\end{align}
+separates optimal-value discretisation error, suboptimality under the simulated
+law and the fixed-policy evaluation bias. The middle term is bounded by the
+valid expected primal--dual gap; a fixed-policy resolution comparison informs
+only the last term and is not, on its own, a bound on the first.
+
+
+Historical simulations provide pilot bounds under their respective approximate laws (Appendix~\ref{app:pilots}); they are not bounds for the present production grid or the exact diffusion.
+
+\FloatBarrier
+\section{Targeted policy validation}\label{app:targeted}
+\subsection{Targeted policy checks}\label{sec:targetpolicy}
+We inspect existing production outputs at economically relevant states, without a new backward recursion. The initial comparison evaluates the separate action surfaces on both meshes, using the interpolation in Section~\ref{sec:jointrefinement}. Table~\ref{tab:install85} includes states on both sides of the detected entry boundary and at the corners of the comparison rectangle. Eight of the nine displayed decisions agree; the only reversal has absolute margins below EUR 5 on both grids. At petrol EUR 1.50/litre, the fine immediate-entry value is EUR 894.63, but the waiting value is EUR 1,338.17: a positive immediate NPV does not suffice for immediate entry.
+\begin{table}[htbp]\centering\caption{Targeted initial installation checks, F0, $T=20$, central53, $V=1$, $Z=0$. Gross prices in EUR/litre; entry-minus-wait margins in EUR.}\label{tab:install85}
+\begin{tabular}{rrrrl}\toprule
+Petrol&LPG&Intermediate margin&Fine margin&Fine decision\\\midrule
+1.300&1.20&-1997.74&-1994.97&wait\\
+1.425&0.80&-701.57&-698.82&wait\\
+1.500&0.80&-447.80&-443.54&wait\\
+1.675&0.80&-18.67&-12.21&wait\\
+1.685&0.80&-0.46&4.94&install\\
+1.695&0.80&17.55&21.89&install\\
+1.800&0.80&160.52&163.46&install\\
+2.100&0.80&386.80&388.12&install\\
+2.600&0.50&844.17&844.26&install\\
+\bottomrule\end{tabular}\end{table}
+
+For technical expiry at year ten, the fresh active value aliases the no-expiry value $A$ because the next expiry is at the vehicle horizon. We inspect the saved fine renewal slice and the four-dimensional annual checkpoints. The saved slice at $V=0.94921875,Z=0$ agrees exactly with the corresponding checkpoint values minus the renewal cost. Table~\ref{tab:active85} reports results at the same physical variance and rate state as the historical conditional pilot (Table~\ref{tab:renew}), not at matching node indices. The year-ten replacement cost is EUR 854.98. At petrol EUR 1.425/litre the fine renewal margin is EUR $-19.42$, rather than the historical coarse pilot margin EUR $+1.28$. The fine decision agrees with the negative historical approximate-law interval $[-35.13,-11.33]$. This is a targeted agreement, not an independent production-policy confidence interval or a comparison between the intermediate and fine renewal surfaces.
+\begin{table}[htbp]\centering\caption{Fine checkpoint values in EUR for the no-expiry active state at selected years, F0, $T=20$, central53, $G=0.80$ EUR/litre, $V=16/27$, $Z=0$. Renewal margin at actual expiry in year ten.}\label{tab:active85}
+\begin{tabular}{rrrrrl}\toprule
+Petrol&A at 10&A at 15&A at 19&Renewal gap at 10&Renewal\\\midrule
+1.150&4.50&0.00&0.00&-850.48&retire\\
+1.180&40.23&0.00&0.00&-814.75&retire\\
+1.400&734.70&269.49&29.13&-120.28&retire\\
+1.425&835.56&320.13&41.61&-19.42&retire\\
+1.450&938.62&372.25&54.08&83.64&renew\\
+1.500&1153.02&481.44&78.91&298.04&renew\\
+2.000&3513.29&1680.47&328.11&2658.31&renew\\
+\bottomrule\end{tabular}\end{table}
+
+At petrol EUR 1.425/litre, holding the remaining coordinates fixed except for variance, the year-ten fine renewal margins are EUR $-15.94$ at $V=1$ and EUR $-7.36$ at $V=2$. At $V=1$, changing $Z$ from $-0.02$ to $0.02$ changes the margin from EUR $74.42$ to EUR $-95.26$. These conditional examples illustrate that a price-only policy is insufficient. The rates are factor states, not flat discount curves. No monotonicity in variance is inferred from these samples.
+
+To interpret voluntary cessation, let $C^{\rm op}$ be the signed value of committing to operation until the next decision, and $A=(C^{\rm op})^+$ on a decision date for the no-expiry cohort. For a multilinear interpolator $\mathcal I$ with nonnegative weights summing to one,
+\[
+ \mathcal I[A]\ge (\mathcal I[C^{\rm op}])^+.
+\]
+If all supporting nodes have $A>0$, the signed interpolated continuation is positive; if all have $A=0$, it is nonpositive, although strict negativity cannot be inferred. For mixed supports its sign need not be identified by the stored active values. In Table~\ref{tab:active85}, the two lowest petrol prices have mixed supports at year ten and all-zero supports at years fifteen and nineteen. The five higher prices have strictly positive supports at all three dates. Thus the stored values identify clear continuation and non-strict cessation examples, but do not recover the signed continuation margin near the year-ten cessation boundary. A negative interpolated renewal margin also implies a negative margin under the corresponding untruncated interpolation, while positive renewal margins need additional care for mixed supports. All positive renewal examples in the inspected checkpoint states have positive supports. Values at years fifteen and nineteen are conditional on no further technical expiry before terminal time; they are not renewal recommendations for arbitrary cohorts.
+
+These checks complete the targeted inspection of the available fine outputs and initial intermediate/fine decisions. They do not establish intermediate/fine convergence of renewal or cessation, nor accuracy of an interpolated adaptive policy under the simulation law. In particular, the signed forced-operation surface is not retained in the inspected checkpoints. The adaptive replay specifies the policy interpolation explicitly and records mixed supports separately.
+% Sources: session84 intermediate_offroot84.csv; user-pasted read-only Ruche output (session85); check_policy84.py; installation_comparison85.csv; active_checkpoints85.csv; saved_renewal85.csv. No new solver calls.
+
+% session56 information-relaxation section; proofs42 and later diagonal/conditional sources. Integrated with manuscript82 in revision 83.
+\begin{figure}[htbp]
+\centering\includegraphics[width=.98\linewidth]{figures/entry_margin95.pdf}
+\caption{Conditional initial installation margin, F0, $T=20$, central53, 7,500 km/year, LPG EUR~0.80/litre, $v=1,z=0$. Markers are the seven archived common price-state queries on the two grids; connecting segments are visual guides, not new surface evaluations. Positive margins favour immediate entry. The zoom shows the only classification reversal among the nine targeted comparisons in Appendix~\ref{app:targeted}.}\label{fig:entry-margin}
+\end{figure}
+
+\subsection{Paired refinement of adaptive policy evaluation}\label{sec:adaptive-refinement}
+We assess simulation-law sensitivity for three deterministic state-feedback rules extracted from the fine F0 twenty-year calculation, without recomputing the Bellman recursion. Annual decision dates remain unchanged. Let A and B use respectively 64 and 256 CIR substeps per year, with quarterly trapezoidal cash-flow observations; C retains the CIR resolution of B and uses 16 trapezoidal cash-flow subintervals per year. Exact CIR endpoints on the fine mesh are subsampled for A. Over each quarter, the common-variance Gaussian increments are coupled by rescaling the fine aggregate shocks by the square root of the ratio of coarse to fine trapezoidal integrated variance. Conditional on the common CIR skeleton, each aggregate has the covariance required by its own approximate law. The idiosyncratic petrol shock and the joint OU endpoint/integral increments are shared. B and C have identical annual states and discount factors and therefore identical actions; their payoff difference isolates cash-flow quadrature. A and B differ in the integrated-variance approximation and may consequently make different decisions under the same feedback rule.
+
+The three initial states and rules are as follows. In the reference state at time zero, installation and operation during the first decade are imposed; at year ten the tank is renewed if the interpolated active value exceeds the renewal cost, and subsequent operation is adaptive. At year ten, with petrol and LPG prices EUR 1.425 and 0.80 per litre, $v=16/27$ and $z=0$, renewal and the first year of operation are imposed, with later cessation adaptive. The third state is identical except for the petrol price of EUR 1.18 per litre and an already usable tank requiring no further renewal before the horizon; cessation is adaptive from the initial date. In the last two cases all cash flows are discounted to year ten without resetting the inflation or term structure. Continuation uses clipped multilinear interpolation of the stored nonnegative active value, with operation if this interpolant is strictly positive and cessation otherwise. This defines an admissible rule even in mixed cells; it does not identify the sign of the untruncated continuation interpolant. The complete sequence of no-expiry active values for years ten to nineteen is available, but not the earlier cohort-specific policies. Thus these are restricted fixed policies informed by production outputs, not the full optimal entry and equipment policy.
+
+For each state, $M=8192$ independent coupled replications are generated, using the same fixed policy across resolutions and no fitting on the evaluation paths. Table~\ref{tab:adaptive-levels} reports the finest-law policy estimates, and Table~\ref{tab:adaptive-pairs} reports the paired changes. All intervals are marginal normal approximations with multiplier 1.96. In the paired comparison the standard error is computed from pathwise differences.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Fixed-policy evaluation under simulation law C (EUR). Values are conditional on the specified starting date. Mixed supports are the fraction of policy queries with both zero and positive active-value corners of positive interpolation weight.}\label{tab:adaptive-levels}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Rule & Mean & SE & 95\% interval & Mixed (\%)\\\midrule
+Restricted entry & 6164.95 & 84.76 & [5998.82, 6331.08] & 1.44\\
+Forced renewal & $-39.41$ & 11.24 & [$-61.44$, $-17.38$] & 5.52\\
+Active, mixed cell & 33.62 & 4.61 & [24.59, 42.65] & 33.86\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Paired simulation refinement effects (finer minus coarser, EUR). Action disagreement is the fraction of paths on which at least one annual action differs. The intervals are marginal, not simultaneous.}\label{tab:adaptive-pairs}
+\begin{tabular}{@{}llrrrr@{}}\toprule
+Rule & Contrast & Mean & SE & 95\% interval & Disagreement (\%)\\\midrule
+Restricted entry & B--A & $-0.994$ & 2.483 & [$-5.861$, 3.873] & 2.26\\
+ & C--B & 0.137 & 0.582 & [$-1.004$, 1.277] & 0.00\\
+ & C--A & $-0.858$ & 2.561 & [$-5.877$, 4.161] & 2.26\\\addlinespace
+Forced renewal & B--A & 0.277 & 0.531 & [$-0.762$, 1.317] & 4.15\\
+ & C--B & $-0.151$ & 0.172 & [$-0.489$, 0.186] & 0.00\\
+ & C--A & 0.126 & 0.561 & [$-0.974$, 1.226] & 4.15\\\addlinespace
+Active, mixed cell & B--A & $-0.188$ & 0.414 & [$-1.000$, 0.624] & 4.26\\
+ & C--B & $-0.142$ & 0.089 & [$-0.316$, 0.031] & 0.00\\
+ & C--A & $-0.330$ & 0.427 & [$-1.167$, 0.506] & 4.26\\\bottomrule
+\end{tabular}
+\end{table}
+
+The three combined changes have absolute estimated means below EUR 1; all nine paired intervals contain zero. This is evidence of modest monetary sensitivity to these refinements, not an equivalence test or a bound on residual exact-law bias. Changes in the integrated-variance approximation alter at least one annual action on approximately 2--4\% of paths, despite the small mean payoff effects. The cessation year differs on the same fractions of paths; the renewal decision in the restricted-entry case differs on 0.342\% of paths. Under law C, renewal occurs on 85.77\% of restricted-entry paths, and cessation before the terminal date occurs on 27.64\%, 49.98\% and 85.38\% of paths for the three rules, respectively. All reported query coordinates remain within the interpolation domain, except two petrol-log-price queries among 68,389 restricted-entry queries under C (clipped before interpolation). The mixed-support fraction in the third case is substantial, and the small paired mean change does not establish accuracy of the policy in those cells.
+
+The forced-renewal payoff is negative at all three simulation resolutions, with each marginal interval below zero. This supports the non-renewal decision against this particular continuation rule, not against every feasible continuation strategy. The fine-grid renewal margin at the same state is EUR $-19.42$; it lies within the interval for the simulated rule, which is not an interval for the grid value. Similarly the restricted-entry estimate is not an independent estimate of the full optimum. It cannot be used to certify the difference between the production solver and the exact law. These results motivate using law C as the reference for further simulation-based checks, without asserting a new acceptance tolerance. The effect of simulation refinement on the full production entry and cohort policy remains to be investigated. We next examine two active-state subproblems under law C using independent nested simulation.
+% Sources: session86 protocol and bias86.py, session87 Ruche transcript, levels87.csv, pairs87.csv. The reported normal intervals are marginal; no new convergence gate.
+
+
+
+\Needspace{8\baselineskip}
+\subsection{Primal--dual validation of renewal and cessation}\label{sec:target-dual}
+We consider the two year-ten states examined in Section~\ref{sec:adaptive-refinement}, with $G=0.80$, $v=16/27$, $z=0$, and petrol prices EUR 1.425 (renewal) and EUR 1.18 (usable equipment). The remaining horizon is ten years; no subsequent replacement is required. The initial operation cost is $K=K^R_{10}=854.98193$ in the renewal case and zero for usable equipment. Values below are in year-ten euros. We first impose operation over the initial year and allow cessation at any subsequent annual date, denoting the optimal net value under law C by $C_h$. The unrestricted initial value is $\max(0,C_h)$. This separates the deterministic initial action from the information relaxation.
+
+Let $R_n$ be the local discounted running reward over year $n$, $d_n$ the corresponding discount factor, $D_n$ the cumulative discount from year ten to year $n$, and $\widetilde A_{n+1}$ the clipped multilinear interpolant of the saved fine-grid active values, with $\widetilde A_{20}=0$. Using the outer transition, define $H_n=R_n+d_n\widetilde A_{n+1}(S_{n+1})$. At each outer state, independently simulate $J$ conditional copies of $H_n$ under the same law, and denote their average by $\overline H_n^{(J)}$. The increment $\Delta_n^{(J)}=H_n-\overline H_n^{(J)}$ is conditionally centred before the new draws and the future outer transition. The fixed rule operates in the first year and subsequently operates if the interpolated active value is strictly positive. If $\widehat u$ is its cessation date, define the paired estimators
+\begin{align*}
+ \ell^{(J)}&=-K+\sum_{n=10}^{\widehat u-1}D_n(R_n-\Delta_n^{(J)}),\\
+ u^{(J)}&=-K+\max_{b\in\{11,\ldots,20\}}\sum_{n=10}^{b-1}D_n(R_n-\Delta_n^{(J)}).
+\end{align*}
+The fixed stopping rule is adapted and does not use inner randomness. Its penalty therefore has zero expected sum, so the penalised lower estimator has the same expectation as the unpenalised payoff. Weak duality gives $\E\ell^{(J)}\le C_h\le\E u^{(J)}$ for either inner sample size. In this subproblem the relaxed maximum is evaluated exactly over the finite set of cessation dates. The clipped active value need not be the exact signed continuation: conditional centring, not the quality of that approximation, ensures dual admissibility.
+
+For each state we simulate 4,096 independent outer replicates, with 128 conditional draws per date and outer state; the first 32 also yield a nested-sample diagnostic. The outer and inner streams are separate, with a separate inner stream for each year. Under the finite law C, the exact affine recursion for the trapezoidal CIR integral at transform parameter $2\max(a^2,c^2)$ has positive denominators throughout the ten-year horizon (minimum 0.999225); together with independent Gaussian rate and idiosyncratic factors and bounded clipped interpolants, this ensures finite second moments for the estimators. Enumeration agrees with an independent backward path recursion to within $1.9\times10^{-12}$ EUR in all four comparisons. All paired penalised path gaps are nonnegative. No outer interpolation coordinate lies outside the grid. Among 4,718,592 nonterminal inner successor queries per state, the renewal case has one variance and two petrol-log-price coordinate excursions. The usable-equipment case has 143 petrol-log-price excursions. Clipping is applied only when evaluating the deterministic interpolants.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Targeted primal--dual estimates under law C, EUR at year ten. Parentheses are standard errors. The last column is the nominal asymptotic 95\% enclosure of the optimal forced-first value, using the lower endpoint of the primal interval and upper endpoint of the dual interval. Coverage is per state and inner sample size, not simultaneous over all rows.}\label{tab:target-dual}
+\begin{tabular}{@{}llrrrr@{}}\toprule
+State & $J$ & Primal (SE) & Dual (SE) & Gap (SE) & Enclosure\\\midrule
+Renewal & 32 & $-24.11$ (2.87) & $-17.69$ (2.85) & 6.42 (0.33) & $[-29.73,-12.11]$\\
+ &128 & $-23.58$ (1.46) & $-19.82$ (1.44) & 3.76 (0.19) & $[-26.44,-16.99]$\\
+Usable tank &32 & 32.19 (1.17) & 43.83 (1.06) & 11.63 (0.44) & $[29.90,45.90]$\\
+ &128 & 32.77 (0.61) & 39.74 (0.55) & 6.96 (0.26) & $[31.57,40.80]$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The primary results ($J=128$, Table~\ref{tab:target-dual}) support nonrenewal at the critical state: even the upper statistical limit for the forced-renewal optimum is negative. The transformed initial-choice enclosure is therefore $[0,0]$, with the stated asymptotic coverage, not an exact finite-sample certificate. At the mixed-support state the positive lower statistical limit supports operation over immediate cessation, and the initial-choice enclosure is $[31.57,40.80]$. The fine-grid renewal margin $-19.42$ and active value $40.23$ both lie within their respective statistical enclosures, although these are intervals for the simulated-law optima, not confidence intervals for the hybrid grid. Both numerical initial decisions agree with the simulated-law evidence.
+
+The paired gap intervals for $J=128$ are $[3.39,4.14]$ and $[6.45,7.47]$ EUR, respectively. These quantify uncertainty in the expected gap between the estimators, an upper bound on the forced-first rule's suboptimality, not a direct estimate of the suboptimality itself. The absolute gap for usable equipment is modest but material relative to its small value. Increasing $J$ from 32 to 128 changes the dual mean by $-2.13$ (paired interval $[-7.05,2.80]$) and $-4.09$ (paired interval $[-5.90,-2.28]$) EUR. This is consistent with the effect of inner sampling noise on the relaxed maximum; it does not bound the residual gap due to finite inner sampling.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Control-variate diagnostic for the forced-first policy, $J=128$ (EUR). Under correct conditional centring the expected difference is zero. The intervals are marginal normal approximations.}\label{tab:target-cv}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+State & Raw mean (SE) & CV mean (SE) & CV minus raw (SE) & 95\% interval\\\midrule
+Renewal & $-32.61$ (16.40) & $-23.58$ (1.46) & 9.03 (16.42) & $[-23.16,41.22]$\\
+Usable tank & 51.14 (7.26) & 32.77 (0.61) & $-18.37$ (7.29) & $[-32.65,-4.08]$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The control variate substantially reduces the estimated standard errors (Table~\ref{tab:target-cv}). In the usable-equipment case the marginal interval for its difference from the raw estimator excludes zero. The same occurs at $J=32$, which shares the outer paths and the inner prefix and hence is not independent confirmation. This diagnostic discrepancy is retained rather than dismissed: the implemented centring and stream separation support the zero-mean identity, but the result calls for caution concerning Monte Carlo sampling variation, the normal approximation and implementation verification. The separately seeded fixed-policy estimate in Table~\ref{tab:adaptive-levels} is consistent with the controlled estimate. Neither the finite path identities nor the discrepancy alone establishes or refutes unbiasedness of the implementation. An independent replication of this diagnostic is reported in Section~\ref{sec:full-validation}.
+
+These bounds apply only to the two specified active-state problems on law C; the complete entry/expiry-cohort policy is examined in Section~\ref{sec:full-validation}.
+% Sources: session88 dual88.py and PROTOCOLLO88.md; session89 user-pasted terminal output, numerical fields transcribed in evidence/session88_89. No new calculation or calibration.
+
+
+\FloatBarrier
+\section{Complete-policy replay and control-variate diagnostics}\label{app:fullprotocol}
+\subsection{Capture and policy construction}
+The intermediate F0 twenty-year recursion was reproduced with an observer that stores signed forced-operation values $C_n^{(e)}$ for every reachable expiry cohort and waiting values $W_n$ at the annual dates. The observer retains 110 signed surfaces and 20 waiting surfaces (17,245,795,064 bytes), without changing the Bellman recursion. All ten renewal identities and the stored free-state and active-value identities checked by the observer were satisfied. The 780 propagations and 99,518 energy evaluations reproduce the 224 archived price nodes to a maximum absolute discrepancy of $1.01\times10^{-9}$ EUR, below the prespecified reproduction tolerance of EUR 0.01. The root immediate and waiting values are 6101.107680 and 5748.568537 EUR. The solver took 11,462.043 seconds; scheduler elapsed time was 3:23:52 with 16 allocated cores. All 130 file digests were verified before simulation. At the two year-ten states of Section~\ref{sec:target-dual}, the intermediate renewal margin is $-17.48$ EUR and the interpolated signed continuation for usable equipment is 41.38 EUR (its interpolated nodally clipped value is 49.06 EUR). Both signs agree with the previously examined fine-grid decisions; the fine signed value is not available. These are targeted comparisons, not a joint refinement qualification for all active states.
+
+The complete replay is a deterministic state-feedback policy. At entry compare the interpolated nodally clipped fresh active value less cost with interpolated waiting; at expiry compare the interpolated nodally clipped replacement value with the renewal cost. For unexpired usable equipment continue if the interpolated \emph{signed} forced continuation is positive. Ties lead to waiting or cessation. For dual potentials, reconstruct the nodal predecision Bellman values before interpolation, including the value of the renewal option at expiry. In particular, interpolation is not interchanged with the positive-part or maximum operators. Coordinates are clipped only when querying grid functions. We impose the first action separately, then follow this fixed feedback rule; the unrestricted replay chooses the grid-preferred first action. Both branches use all remaining admissible decisions, including voluntary cessation before the first expiry. This differs from the restricted policies in Section~\ref{sec:adaptive-refinement} and from the clipped cessation rule in Section~\ref{sec:target-dual}.
+
+\begin{table}[htbp]\centering\small
+\caption{Paired full-policy evaluation refinement, F0, $T=20$, 8,192 paths per initial state. Differences are in time-zero EUR; each entry is mean [marginal 95\% interval]. The last column is the percentage of paths with at least one action disagreement between A and C. The unrestricted policy coincides pathwise with the preferred initial branch.}\label{tab:full-bias}
+\begin{tabular}{@{}llrrrr@{}}\toprule
+State & First action & B--A & C--B & C--A & Disagree\\\midrule
+Reference & Install & 0.47 & 0.34 & 0.81 & 2.48\%\\
+ & & $[-4.59,5.53]$ & $[-0.86,1.53]$ & $[-4.37,5.99]$ &\\
+ & Wait & 2.30 & 0.34 & 2.64 & 2.66\%\\
+ & & $[-2.59,7.19]$ & $[-0.84,1.52]$ & $[-2.38,7.65]$ &\\
+Low petrol & Install & $-1.49$ & $-0.24$ & $-1.73$ & 4.16\%\\
+ & & $[-5.32,2.33]$ & $[-0.90,0.42]$ & $[-5.65,2.18]$ &\\
+ & Wait & $-1.51$ & $-0.05$ & $-1.56$ & 3.93\%\\
+ & & $[-4.91,1.89]$ & $[-0.63,0.54]$ & $[-5.05,1.94]$ &\\\bottomrule
+\end{tabular}
+\end{table}
+
+The two initial states are the reference (petrol EUR 2.0191122/litre, LPG EUR 0.784338/litre) and a lower petrol-price state (petrol EUR 1.50/litre, LPG EUR 0.80/litre), both with $v=1,z=0$. The coupled A/B/C comparison repeats the resolution design of Section~\ref{sec:adaptive-refinement} with the complete policy. Table~\ref{tab:full-bias} shows that all twelve marginal paired intervals include zero; the largest absolute mean combined refinement is EUR 2.64. No action differs between B and C, whose annual states are identical. In law C the unrestricted policy has mean 6228.37 EUR (SE 88.67) at the reference and 1346.44 EUR (SE 40.38) at the waiting state; the paired fixed-policy installation-minus-waiting differences are 356.20 EUR (SE 3.94) and $-438.98$ EUR (SE 11.33). These latter differences are not bounds on the optimal action margin. At the waiting state the grid policy installs on 51.05\% of paths, with mean installation year 4.72 conditional on installation. At the reference it installs immediately on every path. These figures describe the fixed replay under law C, not exact-law optimal strategies. The refined evaluation of the same policy remains a sensitivity comparison, not a bound on exact-law bias.
+
+\subsection{Centring and direct replay}
+\paragraph{Replicated centring diagnostic.} For the four full-policy branches, the marginal 95\% intervals of CV minus raw all include zero at $J=128$. In the separately seeded year-ten usable-equipment replica (8,192 outer paths, unchanged fine clipped policy), however, the direct mean is 47.94 (SE 5.05) and the controlled mean is 34.17 (SE 0.43); the paired difference is $-13.77$ (SE 5.07), with interval $[-23.71,-3.84]$ EUR. Thus the original negative diagnostic in Table~\ref{tab:target-cv} is reproduced with independent randomness. The replica dual mean is 40.65 (SE 0.38), gap 6.48 (SE 0.18), and nominal forced-first enclosure $[33.33,41.40]$. The raw replica interval $[38.04,57.84]$ also supports operation, independently of penalty centring. The recurrence of the discrepancy is a material implementation/statistical diagnostic, not proof of systematic bias; the conditional-centring argument is mathematical. The larger direct replay below provides a separate empirical check of the fixed-policy expectation. No exact-law error bound or universal grid accuracy is inferred.
+
+\paragraph{Independent direct replay.} The same fine clipped policy and law C were evaluated without nested simulation or a control variate on 131,072 new paths in sixteen independently seeded batches of 8,192. The direct mean is EUR~34.2188 (SE 1.1530), with nominal interval $[31.9589,36.4787]$. Its difference from the independent 8,192-path controlled estimate is EUR~0.04836 (SE 1.23019, interval $[-2.3628,2.4595]$). The earlier raw mean is reproduced with its original seed; on the same real-checkpoint paths the two simulator implementations have identical simulated states, identical stopping dates and maximum payoff discrepancy $4.55\times10^{-12}$ EUR. The new payoff distribution is strongly right-skewed (median $-80.08$, 99th percentile 1868.40 EUR); the batch-means SE is 0.9923 EUR. The replay is consistent with the controlled estimates, providing an independent check of the particular fixed-policy expectation. It does not prove equivalence, identify the cause of the earlier discrepancies, or certify every penalty implementation. Table~\ref{tab:raw-replay} collects the individual estimates; the earlier paired differences are reported in Table~\ref{tab:target-cv} and the preceding paragraph.
+\begin{table}[htbp]\centering\small
+\caption{Year-ten usable-equipment fixed-policy replay under law C (EUR). Controlled estimates use $J=128$. Each interval is a marginal normal approximation; raw and controlled estimates within an original paired experiment are not independent.}\label{tab:raw-replay}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Estimator & Outer paths & Mean (SE) & Nominal 95\% interval\\\midrule
+Original raw & 4096 & 51.14 (7.26) & $[36.92,65.36]$\\
+Original controlled & 4096 & 32.77 (0.61) & $[31.57,33.98]$\\
+Independent replica raw & 8192 & 47.94 (5.05) & $[38.04,57.84]$\\
+Independent replica controlled & 8192 & 34.17 (0.43) & $[33.33,35.01]$\\
+Independent direct replay & 131072 & 34.22 (1.15) & $[31.96,36.48]$\\\bottomrule
+\end{tabular}\end{table}
+
+The direct replay used seeds 94001--94016; Slurm job 3079445 completed in 150 seconds on one allocated core, with maximum batch RSS 502,680 KiB. No new Bellman recursion was required. The source and terminal transcript are archived; the result concerns the same clipped policy, not the signed intermediate policy. No further systematic numerical refinement is undertaken on the basis of these diagnostics.
+
+\FloatBarrier
+\section{Historical pilot evidence}\label{app:pilots}
+The following experiments predate the selected production mesh. They are retained to document the numerical and economic evidence, not to certify the production policy. The simulation intervals are asymptotic and concern each stipulated approximate simulation law; the data do not establish adaptive-policy convergence.\subsection{Pilot policy and calendar comparisons}
+\begin{table}[htbp]\centering\caption{Pilot values, annual decisions and propagation, 7,500 km/year, phase 0. Simulation: 800 outer paths, 64 inner draws; independent integrated-variance and cash-flow approximation (four observations/year, 16 substeps per observation). The nominal 95\% separated value interval concerns the simulated law.}\label{tab:pd}
+\begin{tabular}{rrrrrr}\toprule
+$T$&price nodes/axis&hybrid&primal&dual&separated interval\\\midrule
+10&33&2308.36&2320.95&2321.35&[2296.31,2345.98]\\
+20&25&6067.08&6161.21&6165.29&[6064.85,6261.57]\\\bottomrule\end{tabular}
+\end{table}
+The differences between the estimated expected primal and dual values in Table~\ref{tab:pd} do not include sampling error or numerical model bias; the second row in particular shows the need to control simulation uncertainty and mesh error independently. The nominal 95\% decision-gap intervals [365.33,373.20] and [345.96,364.99] EUR favour immediate installation in the approximate simulation law. At 4,500 km/year and ten years, an earlier pilot decision-gap interval was [-5.02,20.06] EUR, leaving the decision unresolved. The historical separated intervals use a normal critical value of 2.2414 for each of four one-sided components, whereas the paired decision intervals use 1.96 on each of two one-sided limits; the nominal coverage is asymptotic and is not simultaneous across different initial states.
+
+Holding the semiannual stochastic propagation fixed while allowing annual versus semiannual decisions changes the ten-year hybrid value from 2308.84 to 2310.32 EUR (25 price points per axis), but the initial buy-minus-wait gap from 364.41 to 187.13 EUR. At twenty years the corresponding pilot values are 6064.60 and 6066.88 EUR, with gaps 346.37 and 174.43 EUR (13 points per axis). Because waiting for the next decision is shorter, a change in the initial action gap is not by itself a convergence error. The small value change cannot establish calendar convergence.
+
+\begin{table}[htbp]\centering\caption{Conditional year-10 tests, phase 0, $V=0.592593$, $Z=0$, nominal LPG EUR 0.80/litre, 7,500 km/year, remaining life 10 years. Annual decisions, 25 price points per axis, 600 paths and 64 inner draws, eight cash-flow observations/year and 16 CIR substeps each. Intervals are nominal 95\% asymptotic intervals for each approximate-law decision.}\label{tab:renew}
+\begin{tabular}{rrrrl}\toprule
+Petrol&continuation interval&renewal interval&hybrid renewal gap&Sim. decision\\\midrule
+1.150&[-14.48,-4.79]&[-869.46,-859.78]&-825.01&retire\\
+1.180&[32.03,45.19]&[-822.95,-809.79]&-800.72&retire\\
+1.400&[729.78,750.26]&[-125.21,-104.72]&-100.52&retire\\
+1.425&[819.86,843.65]&[-35.13,-11.33]&1.28&retire\\
+1.450&[937.69,961.30]&[82.70,106.32]&98.95&renew\\
+1.500&[1147.38,1175.20]&[292.40,320.22]&310.05&renew\\\bottomrule\end{tabular}
+\end{table}
+At EUR 1.425/litre in Table~\ref{tab:renew}, the historical coarse-grid and the independent approximate-law decision disagree. The fine-grid renewal check in Section~\ref{sec:targetpolicy} agrees in decision with the historical approximate-law test at this state; it does not certify the intermediate production renewal policy. At low petrol prices the same simulation can identify the difference between voluntary cessation and continuation. For instance, continuation has a negative value at EUR 1.15 and a positive value at EUR 1.18 under the stated conditions. This illustrates why a value-only numerical assessment is insufficient. The comparisons are conditional at a specified variance/rate state, not unconditional renewal probabilities.
+
+\subsection{Previously computed cost and boundary sensitivities}
+Table~\ref{tab:maint} uses the archived annual-calendar, 25-point price grid with phase 0 and 7,500 km/year. Holding installation and replacement costs fixed at EUR 1,800 and 700, increasing maintenance has a material effect. A change from constant EUR 100/year to EUR 50 plus .01 per kilometre shifts the estimated petrol-price installation boundary at LPG EUR .80/litre from 1.665 to 1.724 (ten years) and from 1.624 to 1.696 (twenty years). These are pilot boundary estimates from the same spatial mesh, not exact frontiers. The analogous phase-1 boundaries under the central maintenance specification are 1.725 and 1.697. The previously calculated deterministic age-profile sensitivity (Istat cross-sectional mileage by vehicle age, not individual trajectories) gives twenty-year grid value EUR 7,355.89 versus EUR 6,067.08 at constant 7,500 km; independent variable-mileage validation remains outstanding.
+\begin{table}[htbp]\centering\caption{Maintenance-only sensitivity with installation and renewal costs fixed; prior session 53 pilot grid.}\label{tab:maint}
+\begin{tabular}{lrrr}\toprule Maintenance & Initial EUR/year & $T=10$ & $T=20$\\\midrule
+Favourable & 62.50 & 2889.92 & 7087.76\\
+Central & 125.00 & 2309.00 & 6067.08\\
+Adverse & 212.50 & 1515.21 & 4708.97\\\bottomrule\end{tabular}\end{table}
+
+The matched fitted-law sensitivity is reported in the article.
+
+\subsection{Valuation-state and simulation-law diagnostics}
+The same root surfaces, calculated on the 25-point price grid with annual propagation and decisions, can be queried at the alternative price state without a new optimisation. Interpolate the entry and waiting values separately in log-price coordinates, then maximize; interpolation of the already maximized value is not equivalent. Table~\ref{tab:date} compares the original root and the date-compatible alternative. The substantial reduction in value is a state sensitivity under identical parameters, not a time series of realised investment profits.
+\begin{table}[htbp]\centering\caption{Valuation-state sensitivity, central costs, 7,500 km/year. Values and entry gaps in EUR; identical pilot grids.}\label{tab:date}
+\begin{tabular}{rrrrr}\toprule $T$&Phase&October value&30 Nov. value&30 Nov. gap\\\midrule
+10&0&2309.00&1509.28&185.16\\
+10&1&2270.58&1472.74&184.07\\
+20&0&6067.08&4593.83&192.97\\
+20&1&5926.21&4461.69&192.80\\
+\bottomrule\end{tabular}\end{table}
+At the alternative root the pilot independently evaluates the phase-0 annual decisions with 600 outer paths and 64 inner draws. The separated value intervals and the paired decision intervals are given in Table~\ref{tab:datepd}. Both favour immediate entry in the approximate simulation law; the phase-1 alternative-root decision remains a grid result. No complete numerical convergence follows from these tests.
+\begin{table}[htbp]\centering\caption{Phase-0 alternative-root primal--dual validation (EUR), annual decisions, 25-point price grid. Nominal 95\% asymptotic intervals for the simulated law.}\label{tab:datepd}
+\begin{tabular}{rrrrr}\toprule $T$&Hybrid&Separated gap&Value interval&Decision interval\\\midrule
+10&1509.28&0.54&[1479.49, 1533.51]&[208.77, 226.47]\\
+20&4593.83&7.22&[4529.64, 4700.60]&[205.35, 239.23]\\
+\bottomrule\end{tabular}\end{table}
+The historical fixed-policy study also isolates two components of the simulator bias for the deterministic full-immediate strategy at the October root, not for the optimal policy. The study couples 64 and 256 CIR substeps/year by subsampling the same exact endpoint path, and compare 4, 8 and 16 cash-flow observations/year. Since the deterministic strategy and rate block are independent, its expected discount can be computed exactly from the stipulated curve. The signed spread is integrated analytically for the trapezoidal-variance law: for a step $\Delta$, let $d=4\kappa/\xi^2$, $s=\xi^2(1-e^{-\kappa\Delta})/(4\kappa)$; the CIR conditional transform of the endpoint is $(1-2sb)^{-d/2}\exp(e^{-\kappa\Delta}bv/(1-2sb))$. Recursively composing this transform with weights $q\Delta/2$ at the endpoints and $q\Delta$ at interior nodes gives the exact transform of the trapezoidal integrated variance. The study integrates the negative-spread correction conditional on the accumulated variance using 32-node Gauss--Hermite quadrature. This reduces variance without treating the approximate-law integral as exact.
+\begin{table}[htbp]\centering\caption{Paired deterministic-policy differences (EUR), 8,000 paths per phase, same CIR endpoints. Standard errors in parentheses for the CIR-only and combined differences.}\label{tab:bias}
+\begin{tabular}{rrrrr}\toprule $T$&Phase&64/4 to 256/4&256/4 to 256/16&64/4 to 256/16\\\midrule
+10&0&-0.0071 (0.0045)&-0.0038&-0.0109 (0.0045)\\
+10&1&-0.0009 (0.0043)&-0.0047&-0.0056 (0.0043)\\
+20&0&-0.0176 (0.0220)&-0.0223&-0.0399 (0.0220)\\
+20&1&-0.0135 (0.0230)&-0.0234&-0.0369 (0.0230)\\
+\bottomrule\end{tabular}\end{table}
+The estimated mean combined refinement difference is at most EUR 0.040 in absolute value in these four experiments. At the finest tested resolution, the conditional Monte Carlo estimates differ from the archived COS/12-observations-per-year estimates by at most EUR 1.12 in absolute value. The latter comparison includes sampling error, time quadrature and the finite conditional Gaussian quadrature, and is not an interval-certified benchmark. The paired results cannot rule out residual bias, nor do they bound the bias of adaptive stopping, especially close to a decision boundary.
+
+% Embedded bibliography from the accompanying references.bib.
+\clearpage
+\section{Additional production-grid economic results}\label{app:econ96}
+The following tables report the fixed-schedule and flexibility decompositions at the reference state for all 15 F0 scenarios. The forward benchmark uses the same probability law, cash flows and quadrature as the corresponding optimisation. We report the alternative fixed-real-price benchmark separately. All entry-timing premia are zero in the renewable reference-state cases. Each scanned section has one crossing, except for the five no-renewal sections, where no crossing is found. The petrol-price interval is EUR 1.00--2.60/litre. The accompanying evidence archive contains the full crossing summaries, including the endpoint signs.
+\begin{table}[htbp]\centering\caption{Full reference-state restricted-policy results (EUR).}\label{tab:allflex97}
+\small\begin{tabular}{lrrrrr}\toprule
+Scenario & $N_{\rm det}$ & $D$ & $J-D$ & $F_0-J$ & $F_0-D$\\\midrule
+10 yr, 5,000 km&448.87&766.90&18.79&0.00&18.79\\
+10 yr, 7,500 km&1,811.31&2,288.34&19.78&0.00&19.78\\
+10 yr, 10,000 km&3,173.74&3,809.79&21.67&0.00&21.67\\
+10 yr, 15,000 km&5,898.61&6,852.68&26.25&0.00&26.25\\
+10 yr, 20,000 km&8,623.48&9,895.58&31.22&0.00&31.22\\
+20 yr, 5,000 km&1,520.59&2,845.82&189.19&0.00&189.19\\
+20 yr, 7,500 km&3,942.38&5,930.23&170.88&0.00&170.88\\
+20 yr, 10,000 km&6,364.18&9,014.64&170.52&0.00&170.52\\
+20 yr, 15,000 km&11,207.77&15,183.46&186.09&0.00&186.09\\
+20 yr, 20,000 km&16,051.36&21,352.28&209.19&0.00&209.19\\
+Installation 1,400&4,342.38&6,330.23&170.88&0.00&170.88\\
+Installation 2,400&3,342.38&5,330.23&170.88&0.00&170.88\\
+Replacement 500&4,122.05&6,109.90&145.92&0.00&145.92\\
+Replacement 900&3,762.71&5,750.56&200.44&0.00&200.44\\
+No renewal&1,811.31&2,288.34&19.78&803.40&823.18\\
+\bottomrule\end{tabular}\end{table}
+\begin{table}[htbp]\centering\caption{All initial petrol-price crossings in EUR/litre at the indicated LPG price, $v=1,z=0$. A dash denotes no crossing in the finite scanned interval, not absence of a global threshold.}\label{tab:allcross97}
+\small\begin{tabular}{lrrrrr}\toprule
+Scenario & 0.60 & 0.70 & 0.80 & 0.90 & 1.00\\\midrule
+10 yr, 5,000 km&1.683&1.820&1.958&2.094&2.228\\
+10 yr, 7,500 km&1.441&1.577&1.709&1.847&1.979\\
+10 yr, 10,000 km&1.319&1.454&1.588&1.721&1.853\\
+10 yr, 15,000 km&1.196&1.329&1.460&1.593&1.722\\
+10 yr, 20,000 km&1.133&1.264&1.395&1.527&1.656\\
+20 yr, 5,000 km&1.608&1.754&1.895&2.041&2.183\\
+20 yr, 7,500 km&1.400&1.542&1.685&1.828&1.969\\
+20 yr, 10,000 km&1.294&1.436&1.578&1.718&1.858\\
+20 yr, 15,000 km&1.186&1.327&1.467&1.607&1.746\\
+20 yr, 20,000 km&1.131&1.271&1.410&1.550&1.687\\
+Installation 1,400&1.344&1.485&1.626&1.770&1.907\\
+Installation 2,400&1.478&1.622&1.768&1.909&2.051\\
+Replacement 500&1.383&1.525&1.668&1.809&1.951\\
+Replacement 900&1.415&1.559&1.701&1.846&1.985\\
+No renewal&--&--&--&--&--\\
+\bottomrule\end{tabular}\end{table}
+\FloatBarrier
+
+
+\clearpage
+\section{Detailed empirical specification and calibration}\label{app:data-detail}
+\subsection{Data and observation model}
+The raw MASE files \citep{mase} contain both gross and net retail prices, excises and VAT. The private research archive includes the original weekly all-data and net-of-tax files and monthly all-data file. The matched cleaned panel comprises 1,107 weekly observations (January 2005--7 December 2026) and 354 monthly observations (June 1997--November 2026). The weekly net series was checked against the separate net file. The archived accounting audit reproduced the cleaned price and tax columns to floating-point precision. The recent selection exercises exclude pre-2000 observations and use Italian all-items HICP \citep{hicp}, with the available deflator ending in October 2026. A calendar-day-weighted adjustment of excises in 2026 is used in the recent baseline, not a reconstruction of actual transaction weights. Missing adjacent weeks are skipped rather than interpolated. More precisely, the fitting data retain Monday-labelled weekly observations, attach the monthly HICP of the observation-label month, and remove rows for which the deflator is unavailable. For each 2026 weekly label $t$ the archived fiscal correction uses the seven calendar days preceding $t$ and replaces the recorded nominal excise $E_{f,t}^{\rm old}$ by their equal-day mean $\bar E_{f,t}$. The corrected net price is $p_{f,t}^{\rm net,old}+E_{f,t}^{\rm old}-\bar E_{f,t}$, preserving the implied gross price at the recorded VAT rate. The daily schedule agrees with a parliamentary tabulation through 10 September 2026 (D26153, \url{https://documenti.camera.it/leg19/dossier/testi/D26153.htm}); later recorded weekly excises remain unchanged in the archived MASE data. This is not a comprehensive legal or transaction-weight audit. The original prices are not overwritten.
+
+% Provenance: supplement RECUPERO_EMPIRICO91.md sections 1--2; S19 HICP_CHECK.md and data_audit.json; S15 SESSION15.md; S21 REVIEW21.md and fiscal_audit.py.
+The price inputs are the three user-supplied MASE exports, with petrol and LPG identified by product codes 1 and 5; monetary columns originally expressed per thousand litres were divided by 1,000. The reconstruction error across the twelve cleaned columns was at most $4.44\cdot10^{-16}$ in the respective column units in the archived audit, which measures reproducibility of the cleaning, not the accounting accuracy of the original series. The monthly source contains a small accounting residual of .00014 EUR/litre for petrol in January 2002; it was retained. MASE monthly observations combine weighted weekly observations, including weeks crossing month boundaries, so the two frequencies are not independent samples.
+
+The deflator is the Italian all-items, non-seasonally adjusted HICP, from Eurostat dataset \texttt{prc\_hicp\_minr} (ECOICOP version 2, monthly index, 2025=100; \url{https://doi.org/10.2908/prc_hicp_minr}). The official Eurostat JSON-stat response contains 371 observations from January 1996 to November 2026 and reports a dataset update of 1 December 2026. Its 358 observations from January 1997 to October 2026 match exactly, month by month, the historical transcription used in the original analysis; the automated comparison found no missing months and no mismatches. The November 2026 value (105.9) carries the Eurostat estimated flag \texttt{e} and is excluded from the estimation sample. The retained monthly values are divided by 100. The raw response, normalised 358-month CSV and provenance hashes are included in the reproducibility candidate; the historical FRED transcription itself is not redistributed. The source data may be reused with attribution, subject to Eurostat's reuse notice. The post-2000 deflated input contains 1,099 weekly and 322 monthly observations before pairing. The monthly deflator is assigned by the observation label, not by the individual days contributing to the weekly average. The retrospective predictive exercises therefore do not reproduce the real-time information sets or vintage-specific publication lags.
+
+The archived MASE methodology documents an especially relevant fiscal measurement issue: the week labelled 4 May 2026 covers 27 April--3 May but reports the excise applicable from 2 May for Eurostat reporting. Under the equal-calendar-day convention, the petrol net observation changes from .84372 to .95086 EUR/litre and the LPG net observation from .53614 to .56560 EUR/litre, with gross consumer prices and VAT unchanged. The implemented schedule, documented in the historical review using a parliamentary dossier \citep{camera2026}, is shown in Table~\ref{tab:fiscalschedule}. LPG statutory amounts were converted using .55 kg/litre and rounded to five decimals. For the January boundary week the last recorded 2025 excise is used for the days in December. The code applies the correction only in 2026, including monthly equal-day means, and skips changes smaller than .00005 EUR/litre in both excises. Four weekly and two monthly observations were adjusted. Only the May note explicitly documents the reporting discrepancy; the remaining adjustments are sensitivity reconstructions, not observed transaction weights or an exhaustive historical legal audit.
+\begin{table}[htbp]\centering\small
+\caption{Excise schedule used in the archived fiscal adjustment (2026). Statutory LPG amounts and the per-litre conversion are distinguished; the schedule is a documented historical input, not a forecast.}\label{tab:fiscalschedule}
+\begin{tabular}{lrrr}\toprule
+Effective date&Petrol (EUR/l)&LPG (EUR/1,000 kg)&LPG (EUR/l)\\\midrule
+1 January&.67290&267.77&.14727\\
+19 March&.47290&167.77&.09227\\
+2 May&.62290&242.77&.13352\\
+4 July&.67290&267.77&.14727\\\bottomrule
+\end{tabular}\end{table}
+
+For observation-week length $h_w=7/365.25$, form differences of log deflated net price averages over two adjacent weeks. Use disjoint pairs within each of two offset phases; the phases overlap and are not independent samples. Under the approximation of a log arithmetic mean by a mean log price, the difference equals $\int_0^{2h_w} w(s)\,dX_s$ (and analogously for $Y$), with $w(s)=s/h_w$ for $0\le s\le h_w$ and $w(s)=(2h_w-s)/h_w$ for $h_w<s\le2h_w$. Thus $\int w^2=2h_w/3$; treating the observation as an instantaneous weekly increment would misrepresent its variance. Exact marginal CIR bin transition probabilities are computed from representative stationary gamma quantiles. The approximate likelihood integrates Gaussian price increments along a piecewise-linear variance bridge through the endpoints and midpoint. For leverage alternatives it additionally uses a Gaussian-rank coupling between the Brownian and CIR increments. The filter propagates across elapsed pair gaps. This is a surrogate likelihood for the actual arithmetic-average observation law, not exact continuous-time maximum likelihood. The stationary variance mean is normalised to one, and log drifts are set to zero for the selection comparisons.
+
+% Exact definition, bates_screen.py:observations, session21 innovation_models.data and fiscal_audit.correct.
+Let $w_i$ be the integer number of weeks since the first retained weekly date, and $z_i$ the vector of log net prices deflated by HICP. Phase $p\in\{0,1\}$ retains $z_i-z_{i-1}$ only if $w_i-w_{i-1}=1$ and $w_{i-1}\bmod 2=p$. The pair index in the filter is $\lfloor(w_i-p)/2\rfloor$. Missing adjacent weeks are not filled. The recent selection uses 99 pairs per phase, 2023--October 2026.
+
+The phase index is determined by elapsed calendar weeks, not by row order. Window membership is determined by the second label in each pair, so the first label can precede the nominal start of a fitting window by one week. In the full-correlation screen the negative log-likelihood is minimised using bounded L-BFGS-B in transformed parameters, with a limited number of starts; the reported BIC is $2\mathrm{NLL}+d\log n$ including the data scale correction. Representative variance values are gamma quantile midpoints, and bin edges are gamma quantiles. The correlation matrix is constructed through sequential partial correlations; the bounds for annual mean reversion and gamma shape in the wide specification are $[0.15,100]$ and $[0.08,60]$. Optimisation flags and boundary indicators are retained in the original tables, not imputed.
+% Source: session26/full_corr.py, functions unpack, evaluate, run; session22/bates_screen.py:observations.
+
+\subsection{Surrogate likelihood and parameter estimation}\label{sec:likelihood}
+% Sources: session26/full_corr.py (unpack, evaluate, run), session24/leverage.py (forward), session26/diagnostics.py.
+For clarity, we describe the likelihood used to fit P; the same filtering architecture is used for the correlation alternatives. Put $\alpha=2\kappa/\xi^2$ and let $G_\alpha$ be the cdf of the stationary gamma law with shape $\alpha$ and scale $1/\alpha$. For a fitting grid of size $K$, let
+\[
+ e_j=G_\alpha^{-1}(j/K),\quad v_j=G_\alpha^{-1}((j-1/2)/K),\quad j=1,\ldots,K,
+\]
+with $e_0=0$ and $e_K=\infty$. The transition from representative $v_i$ to bin $j$ over $\delta>0$ is
+\[
+ H_{ij}(\delta)=\Pr(e_{j-1}\le V_{t+\delta}<e_j\mid V_t=v_i).
+\]
+In the code these probabilities are differences of noncentral chi-square cdfs: the scale is $(1-e^{-\kappa\delta})/(2\alpha)$, the degrees of freedom are $2\alpha$, and the noncentrality is $v_i e^{-\kappa\delta}$ divided by that scale. The rows are normalised. The grid represents the variance by a discrete approximation, although the marginal transition cdf from each representative is exact.
+
+For a pair of weeks, approximate $V$ by the linear interpolant of the start, midpoint and end representatives $(v_i,v_j,v_l)$. The weighted integrated variance is then
+\[
+ A_{ijl}=\int_0^{2h_w} w(s)^2 V^{\rm lin}(s)\,ds
+       =\frac{h_w}{12}(v_i+6v_j+v_l),\qquad A_0=\frac{2h_w}{3}.
+\]
+The final fitting code evaluates the integral by eight-point Gauss--Legendre quadrature in each week; the displayed polynomial identity gives the same result for P. In physical units the conditional Gaussian covariance is
+\[
+ \Sigma_{ijl}=A_{ijl}\begin{pmatrix}a^2&\rho ac\\\rho ac&c^2\end{pmatrix}
+           +A_0\begin{pmatrix}b^2&0\\0&0\end{pmatrix}.
+\]
+For zero leverage this mixture is centred. The general correlation screen also matches truncated-normal moments conditional on the CIR transition ranks; it is not an exact joint transition density for the correlated diffusion.
+
+Let $r_m$ denote the two-dimensional paired log observation and $\pi_{m-1}$ the previous endpoint distribution. Initially the probabilities are $1/K$. For a pair index gap $g_m>1$, first set $\bar\pi=\pi_{m-1}H(2h_w(g_m-1))$; otherwise use the previous probabilities. The unnormalized endpoint posterior, predictive density and updated probability are
+\begin{align*}
+ q_l(r_m)&=\sum_{i,j}\bar\pi_i H_{ij}(h_w)H_{jl}(h_w)
+               \varphi_2(r_m;0,\Sigma_{ijl}),\\
+ f_m(r_m)&=\sum_l q_l(r_m),\qquad \pi_{m,l}=q_l(r_m)/f_m(r_m).
+\end{align*}
+Here $\varphi_2$ is the bivariate Gaussian density. This summation retains the full midpoint mixture, rather than replacing it by a single Gaussian. In the actual implementation the density is evaluated in standardised units and its denominator is floored at $10^{-300}$. The log-likelihood is accumulated through the normalised filter, with the Jacobian of the observation rescaling included.
+
+Specifically, let $s_P,s_G$ be the sample root-mean-square paired log changes within the fitting window. The optimizer works with observations $\operatorname{diag}(s_P^{-1},s_G^{-1})r_m$ and normalised coefficients $\widetilde\sigma_P,\widetilde\sigma_G$, a logistic common variance share $\omega\in(0,1)$, $\rho$, $\kappa$ and $\alpha$. The physical annual coefficients recovered by the calibration script are
+\begin{align*}
+ a&=\frac{s_P\widetilde\sigma_P\sqrt\omega}{\sqrt{A_0}},&
+ b&=\frac{s_P\widetilde\sigma_P\sqrt{1-\omega}}{\sqrt{A_0}},\\
+ c&=\frac{s_G\widetilde\sigma_G}{\sqrt{A_0}},&
+ \xi&=\sqrt{2\kappa/\alpha}.
+\end{align*}
+The two normalised scale parameters, $\kappa$ and $\alpha$ are optimised in logs, the price correlation through a hyperbolic tangent, and the share through a logistic transform. The likelihood of the original units satisfies $\ell=\ell_{\rm std}-n\log(s_Ps_G)$. We compare $\mathrm{BIC}=-2\ell+d\log n$, with $n$ the number of bivariate pairs (not the number of scalar prices or weekly labels) and $d$ the number of free fitted parameters; the fixed drift and normalisation do not contribute additional parameters. The criterion compares fits within each common sample and likelihood approximation. It is not a test of the exact observation model; absolute BIC levels are not compared across the two overlapping phases. The selected $K=24$ fits were warm-started from earlier fits and obtained with bounded L-BFGS-B (100 maximum iterations, function tolerance $10^{-8}$ and projected gradient tolerance $3\cdot10^{-4}$). Convergence flags do not establish global optimality.
+
+The archive also contains a model-based observation-aggregation check: 60,000 stationary paired-week simulations for each phase, with 64 or 128 subdivisions. At 128 subdivisions the RMS difference between log arithmetic averages and averages of logs, relative to the standard deviation of the log-pair difference, is 0.46--0.62\%. This supports the approximation within the fitted model; it does not verify the actual transaction weights, reporting convention or fiscal measurement error of the retail series.
+
+Earlier descriptive, stationarity and break diagnostics (Appendix~\ref{app:empirical}) motivate the recent estimation window but do not establish a permanent structural change or a stable cointegrating relation. The window was selected during exploratory development to emphasize recent market conditions; it was not chosen by a prespecified change-point rule.
+
+\subsection{Selection of the energy law}
+Earlier archived Gaussian comparisons examined cointegration, slow mean reversion, deterministic trends and correlated log random walks. Their conclusions depend on the fitting window: a zero-log-drift random walk had the lowest approximate BIC in seven of nine fixed-length monthly comparisons and five of six weekly start-date comparisons; a no-change prediction was competitive for retail fuel margins. This is not a proof of unit roots or evidence for a unique long-run law. The subsequent paired-observation comparisons included constant volatility, common and separate stochastic variances, jump alternatives, and Brownian leverage. Over the full weekly sample the directional Bates alternative was preferred to common SV in the early screen, whereas over the recent 2023--October 2026 window common SV was more competitive. Neither result identifies a permanent regime. Model selection and drift sensitivity are separate from the decision solver.
+
+% S21 dependence.py, disjoint_dependence.csv; S22 REVIEW22.md.
+A separate exploratory dependence diagnostic uses the maximum absolute value of the four lag-one rank correlations between the two fuel-increment magnitudes in consecutive disjoint pairs, with 5,000 joint permutations. Table~\ref{tab:mag-dependence} records the nominal $p$-values for the deflated, fiscally adjusted observations. The historical and crisis windows show clearer evidence of magnitude dependence than 2023--25; including 2026 changes the evidence, particularly in phase 0. The overlapping phases and inspected windows are not independent tests, and these $p$-values are not multiplicity adjusted. Non-rejection does not establish independence; rejection does not distinguish stochastic variance from time-varying jump intensity, retail-price adjustment or observation error. This evidence motivates comparing parsimonious SV specifications rather than identifying a particular diffusion by itself.
+\begin{table}[htbp]\centering
+\caption{Exploratory dependence of paired increment magnitudes: nominal permutation $p$-values, adjusted real weekly data.}\label{tab:mag-dependence}
+\begin{tabular}{lrr}\toprule Period&F0&F1\\\midrule
+2005--19&.000400&.002599\\
+2020--22&.000800&.001400\\
+2023--25&.180764&.982803\\
+2023--October 2026&.044391&.452909\\\bottomrule\end{tabular}\end{table}
+
+The comparison was sequential rather than a single optimisation over every family. The two-factor screen examined two independent CIR factors (separate fuel volatilities, or common plus fuel-specific stochastic variance). In the recent window the $K=20$ BIC differences relative to SV for the common-plus-petrol model were $-1.81$ and $+0.29$; separate volatilities gave $-0.30$ and $+0.40$. Many two-factor fits reached numerical bounds. Thus the archived recent-window comparisons do not give a stable preference for adding a second latent factor, even though the broader historical samples sometimes favour it. This motivates testing a constant, rather than stochastic, fuel-specific component. Table~\ref{tab:floor12} records that matched comparison; G has a constant LPG-specific component, Both has both constant components, and PL adds common leverage to P. The asymmetry is selected from the data, not imposed merely because petrol is the reference fuel.
+% Sources: session23/REVIEW23.md; session25/floor_0_12_recent.csv, floor_1_12_recent.csv; REVIEW25.md.
+\begin{table}[htbp]\centering
+\caption{Earlier matched constant-component comparison ($K=12$, 99 pairs per phase), BIC differences relative to P.}\label{tab:floor12}
+\begin{tabular}{lrrr}\toprule Model&Parameters&Phase 0&Phase 1\\\midrule
+SV&5&11.01&8.16\\ P&6&0&0\\ G&6&15.80&12.88\\ Both&7&4.80&3.94\\ PL&8&6.79&3.62\\\bottomrule
+\end{tabular}\end{table}
+Both early P fits attained the then-imposed lower bound $\alpha=.35$, which motivates the wider bounds and finer filter of the subsequent screen. These comparisons should not be pooled with the final $K=24$ likelihood values.
+
+Table~\ref{tab:bic24} compares the selected asymmetric model P (constant idiosyncratic petrol diffusion in addition to the common variance) against more restrictive or more general correlations, using the same approximate likelihood with 24 variance representatives and 99 paired differences per phase. SV denotes the common stochastic variance without the constant petrol component. PL allows two common leverage coefficients, IL allows the specific petrol Brownian to correlate with the CIR Brownian, AllL allows all three leverage coefficients, and Full allows all six Brownian correlations. This last specification also allows nonzero correlations between the idiosyncratic petrol driver and common price drivers. The P model has the lowest BIC within these comparisons, not within every possible energy law. Some estimates of the general alternatives are on numerical bounds. The BIC comparisons are descriptive, not rigorous Bayes factors under an exact observation likelihood.
+The central correlation-screen results are reproduced in Table~\ref{tab:bic24} of the article.
+All twelve reported optimizer runs returned success; the phase-1 AllL and Full fits reached a numerical bound, while both P fits were interior. From SV to P the improvement in negative log-likelihood is 8.314 and 6.185, respectively; the extra BIC penalty is $\log(99)\simeq4.595$. In contrast the more general correlation models achieve higher likelihoods but not enough to compensate for their additional parameters. In the $K=12$ wider-bound screen excluding 2026, the P-minus-SV BIC differences are $+0.032$ and $-6.432$; at $K=24$ the completed phase-0 comparison is $-0.066$ (the phase-1 exclusion fit is incomplete). The preference is therefore sensitive to the observation window.
+
+
+Retrospective frozen-parameter forecasts favour P over SV in all four matched comparisons, although only one nominal paired block-bootstrap interval excludes zero. Particle likelihood checks at fixed fits also favour P over SV; the wider Full comparison is incomplete. These are supporting specification diagnostics, not independent holdout validation or a new likelihood maximisation (Appendix~\ref{app:empirical}).
+
+\subsection{Reference energy parameters and remaining model risk}
+
+The selected annual coefficients, obtained by reversing the observation normalizations, are reported in Table~\ref{tab:calibration}.
+The fitted reference coefficients are given in Table~\ref{tab:calibration} of the article.
+Both fits violate the strict Feller positivity condition: the stationary gamma shape $2\kappa/\xi^2$ is .31059 and .34365. The numerical method must therefore handle an attainable zero. These are reference calibrations with $\mu_X=\mu_Y=0$, not zero expected growth of price levels. The fitting resolution is distinct from the numerical valuation mesh. The implied stationary idiosyncratic share of instantaneous petrol variance, $b^2/(a^2+b^2)$, is .2471 and .4046 in phases 0 and 1; the CIR half-lives $\log(2)/\kappa$ are 5.51 and 4.26 weeks. These are functions of the fitted coefficients, not additional fitted statistics. Under P the instantaneous price correlation is $\rho a\sqrt v/\sqrt{a^2v+b^2}$ for $v>0$, and the petrol/LPG variance ratio is $(a^2v+b^2)/(c^2v)$. Relative volatility and correlation can vary with the common factor without increasing the state dimension; at $v=0$ the LPG diffusion vanishes but the constant petrol diffusion remains. This affine covariance structure is useful for the hybrid method. The physical parameters are retained in the valuation; fixing $V_0=1$ is a scenario convention, not a filtered current-state estimate. Phase 0 is the production reference and phase 1 is retained for valuation sensitivity; a comparison of absolute BIC across phases would not justify that convention. No parameter confidence region is established by the archived likelihood screens.
+
+There is no documented prespecified rule selecting F0 over F1; we use F0 as a reporting convention and F1 as a sensitivity, not as an independent replication. The archived final P fits do not provide standard errors, an inferential Hessian, parameter confidence intervals, likelihood profiles or a formal identification analysis. The predictive-score bootstrap is conditional on the fitted parameters, and the particle check holds those parameters fixed. Neither quantifies their sampling uncertainty. Differences across phases, windows and likelihood resolutions are sensitivity evidence, not confidence sets; inference from earlier Gaussian or cointegration models cannot be transferred to P. The valuation results are consequently conditional on the stated calibration and economic inputs.
+
+For the idealised stationary paired log-average surrogate, zero leverage gives conditional Gaussian marginals with variances $a^2 A+b^2A_0$ and $c^2 A$, where $A=\int w^2V\,ds$ and $\E A=A_0$. Consequently the excess kurtoses satisfy $\gamma_P=(a^2/(a^2+b^2))^2\gamma_G$. The fitted variance shares and observed LPG kurtoses imply petrol kurtoses 15.69 and 15.18, compared with observed 5.89 and 1.91; this illustrates a structural limitation of the reference model, rather than an independent test of the fitted law. The observed LPG excess kurtosis is 27.68 and 42.82 in the two phases, compared with central 95\% plug-in simulation ranges [1.40,17.35] and [1.31,15.70]. These diagnostics reuse fitted data and are not formal significance tests. Excluding 2026 gives observations within the simulated ranges, but we retain 2026. A separate, already fitted $K=12$ comparison of SV/P and their LPG-specific centred compound-Poisson jump variants SVJ/PJ gives the following adverse evidence against a definitive diffusion-only selection.
+\begin{table}[htbp]\centering\caption{Archived matched jump-model comparison ($K=12$), relative BIC within each phase; not comparable directly to Table~\ref{tab:bic24}.}\label{tab:bic12}
+\begin{tabular}{lrr}\toprule Model&Phase 0&Phase 1\\\midrule
+SV&11.25&8.16\\ P&0&0\\ SVJ&9.26&-3.11\\ PJ&6.10&-0.18\\\bottomrule\end{tabular}\end{table}
+The phase-1 SVJ fit has a jump intensity of .997 per year and a mark standard deviation of .0970. The corresponding PJ estimates are 1.001 and .09585. In phase F0, PJ reaches the intensity bound and has small marks. The diffusion-only P model is a parsimonious and tractable reference, but it is not preferred in every comparison. The overlapping phases and retrospective prediction exercises do not provide independent validation. We report matched valuation sensitivities based on these archived estimates below.
+
+\subsection{Discounting and valuation state}
+The OIS input snapshot used in the analysis is dated 4 December 2026. The simplified bootstrap uses 21 quotes, zero-start swaps, annual coupons with approximate ACT/360 accrual, log-linear discount interpolation between maturities, and no payment or settlement lag. It reprices the par equations specified for this study, not the vendor's exact conventions. The solver then interpolates the log-discount curve using PCHIP and fits the tree's discount shifts to that curve.
+
+The preliminary rate estimate uses a one-factor OU process. Yields are observed through Hull--White loadings with diagonal Gaussian measurement errors. The common-speed Kalman estimates are $\kappa_r=0.01567625$ and $\sigma_r=0.00761003$; the numerical model uses the rounded values .01568 and .00761. This is a historical pseudo-likelihood fit, not a swaption calibration or an estimate of the rate risk premium. Earlier PCA/OU specifications and separate physical/pricing-speed fits are retained as possible sensitivity inputs, without new estimation. Historical correlations between petrol and projected rate increments are nonzero (about .16--.17 under the fixed-tax proxy). These are not structural Brownian correlations for model P. Independence between the energy and rate blocks remains a modelling assumption, not an empirical finding.
+
+% S13 SESSION13.md, rate_results.json, calibrate_rates.py, kalman.log (supplement).
+The Bloomberg workbook used for the rate calibration contains OIS ESTR, OIS EONIA, overnight and OIS snapshot sheets. The calibration code reads their cached values rather than downloading quotes directly. All 21 snapshot quotes match the archived ESTR history for 4 December 2026.
+
+In the simplified bootstrap, subannual tenors use year fractions $7/365$, $1/12$, 0.25, 0.5 and 0.75. There is a single payment through one year and annual payments thereafter. Accruals are $(365/360)$ times the differences between the specified year fractions. For payment dates $u_i$ and accruals $\delta_i$, each quote $q_j$ satisfies $q_j\sum_i\delta_iP^r(0,u_i)+P^r(0,T_j)=1$ under this convention. Replacing the accrual multiplier by one changes discount factors by up to 0.00494 at the quoted maturities. This is a sensitivity to the bootstrap convention, not a recalibration of the production input.
+
+The historical rate estimation uses complete-case common-maturity panels (20 tenors), weekly last available common dates and actual calendar time gaps, with the ESTR series starting on 2 October 2019. For maturity $\tau_j$ the working measurement equation is
+\[
+ y_{ij}-\bar y_j=\frac{1-e^{-\kappa_Q\tau_j}}{\kappa_Q\tau_j}Z_{t_i}+\epsilon_{ij},\qquad
+ \epsilon_{ij}\sim N(0,s_j^2),
+\]
+with diagonal observation covariance and stationary initial factor variance $\sigma_r^2/(2\kappa_P)$. Exact Gaussian OU transitions use the observed time gaps. The archived likelihood combines the scalar Kalman filter with the orthogonal yield residual contribution; three bounded optimisation starts were used. The production inputs correspond to the common-speed fit $\kappa_P=\kappa_Q$. For comparison the separate-speed fit gives .09636 and .01567, with $\sigma_r=.00762$. The short-end residuals are substantial (up to approximately 87.68 basis points of estimated measurement standard deviation); the common-speed half-life is about 44 years. The historical fit and the independently fitted initial curve should not be confused: the deterministic shift matches the input discount curve, not the historical measurement residuals. The archived simplified bootstrap reprices all par equations within $10^{-12}$ in its own convention, and gives $P^r(0,18)\simeq.55786$. These are internal calibration diagnostics, not a claim of exact vendor curve reproduction.
+
+The ESTR panel contains 375 weekly complete-case dates from 2 October 2019 to 4 December 2026 (1,824 daily dates); the 18-year maturity is excluded from the common historical panel. The weekly sampling takes the last available common date in each Friday-ending week and uses actual gaps in days divided by 365.25. EONIA through 30 September 2019, shifted down by 8.5 basis points, is used only in an archived splice sensitivity, not as an exact historical ESTR series. Earlier PCA diagnostics give a first-component share of 81.41\% for the complete weekly ESTR panel and 91.32\% for maturities of at least three years. Conditional OU profiles of the PCA-projected factor give speed .1350 with nominal 95\% interval $[0,.4068]$ over the full weekly sample, versus 1.3825 with $[.6774,2.0972]$ from 2022. These profiles concern a different, projected-factor estimator and cannot be interpreted as intervals for the common-speed Kalman estimate. No confidence interval for that estimate is available. The substantial short-end errors and sample sensitivity warrant treating the rate dynamics as a reference specification rather than a precisely identified structural law.
+
+The reference energy state uses the October 2026 monthly net-price proxies: EUR 0.98211/litre for petrol and EUR 0.49563/litre for LPG, rebased to the valuation date. With nominal excises of EUR 0.67290 and EUR 0.14727/litre and VAT of 22\%, the corresponding gross prices are EUR 2.01911 and EUR 0.78434/litre.
+
+The monthly energy proxies and the interest-rate curve are not contemporaneous observations. They are not simultaneous spot prices. Under the MASE release procedure \citep{masemethod}, a Monday-labelled weekly observation is normally published on the following Tuesday and refers to the preceding Monday--Sunday. The 30 November observation, expected to be published on 1 December, is therefore compatible with the 4 December curve under the usual schedule, although its exact historical release time is unavailable. The 7 December observation and the final November monthly average require information released after 4 December.
+
+We retain the October proxies to remain consistent with the existing validation experiments. We also report a date-compatible alternative based on the 30 November net prices, EUR 0.90710/litre for petrol and EUR 0.54675/litre for LPG. The corresponding gross prices are EUR 1.92760 and EUR 0.84670/litre. These are weekly averages, not spot prices observed on 4 December. We keep the fitted law, $V_0=1$, the rate factor and all other economic inputs fixed; we do not estimate a new latent state. The raw Bloomberg observations and derived rate inputs are documented separately, and their public distribution is subject to the applicable data-use terms. The source attribution is: \emph{Source: Bloomberg, data accessed through the University of Udine institutional subscription.} The original workbook will be added once recovered. The main economic cost index and real-to-nominal price conversion use $\pi=.02$. Neither the tax regime nor the inflation assumption is a forecast.
+
+
+
+\FloatBarrier
+\section{Details of the positive energy construction}\label{app:construction}
+For each CIR initial value $v$, $V'=s\chi'^2_d(\lambda)$ with $s=\xi^2(1-e^{-\kappa h})/(4\kappa)$, $d=4\kappa/\xi^2$, $\lambda=ve^{-\kappa h}/s$. On $[v_j,v_{j+1}]$, denote its probability and first moment by $p_j,m_j^{(1)}$. Assign the right endpoint weight $(m_j^{(1)}-v_jp_j)/(v_{j+1}-v_j)$ and the remainder to the left. The first moment is computed from noncentral chi-square interval probabilities with degrees $d+2$ and $d+4$, weighted by $sd$ and $s\lambda$, respectively. The tail beyond the cap is assigned to the cap. Probabilities below $10^{-10}$ are collected and redistributed to the two adjacent nodes bracketing their weighted mean. This preserves the pruned mass and its first moment but changes the variance. The capped endpoint probabilities are denoted $U_j$. The exact CIR target moments for $I=\int_0^h V_s ds$ are $M=h+(v-1)(1-e^{-\kappa h})/\kappa$, $S=M^2+\operatorname{Var}(I)$ and $C=\operatorname{Cov}(I,V_h)$, with
+\begin{align*}
+\operatorname{Var}(V_s)&=\frac{\xi^2}{\kappa}\{ve^{-\kappa s}(1-e^{-\kappa s})+\tfrac12(1-e^{-\kappa s})^2\},\\
+C&=\int_0^h e^{-\kappa(h-s)}\operatorname{Var}(V_s)\,ds,\\
+\operatorname{Var}(I)&=2\int_0^h B_\kappa(h-s)\operatorname{Var}(V_s)\,ds.
+\end{align*}
+Here $B_\kappa(u)=(1-e^{-\kappa u})/\kappa$. These integral identities follow from the affine conditional mean and are equivalent to the coefficients in hybrid.integral\_coeffs and integral\_rules.moments.
+
+The tilted endpoint law used before row corrections can be specified explicitly. For a real tilt $\eta<\kappa^2/(2\xi^2)$, define (locally in this construction)
+\[
+ d=\sqrt{\kappa^2-2\xi^2\eta},\quad r=\frac{2\eta}{\kappa+d},\quad s=\frac{\xi^2(1-e^{-dh})}{4d},\quad \delta=\frac{4\kappa}{\xi^2},\quad \lambda=\frac{ve^{-dh}}s,\quad J=1+2sr.
+\]
+For $J>0$ the tilted endpoint measure has total mass
+\[
+ \mathcal Z=\exp\{r(v+\kappa h)-\tfrac\delta2\log J-rs\lambda/J\}
+\]
+and its normalised law is $(s/J)\chi'^2_\delta(\lambda/J)$. Project this law by the endpoint probability and first-moment formula above, without pruning, then multiply by $\mathcal Z$. This is precisely the real-tilt construction in \texttt{integral\_rules.tilted}. To approximate derivatives, choose finite-difference weights $w_j,z_j$ on $j=0,\ldots,5$ solving $\sum_j w_jj^k=\mathbf1_{k=1}$ and $\sum_j z_jj^k=2\mathbf1_{k=2}$ for $k=0,\ldots,5$. For $\epsilon=.002$ and $M>0$ the first and second joint moments are approximated by
+\[
+ -\frac M\epsilon\sum_{j=0}^5 w_j[T(-j\epsilon/M)-T(0)],\quad
+ \left(\frac M\epsilon\right)^2\sum_{j=0}^5 z_j[T(-j\epsilon/M)-T(0)].
+\]
+These are numerical derivatives, not exact conditional moments; the subtraction reduces cancellation. The production variant then applies the safeguards and the three-moment rule below. % session30/integral_rules.py: tilted, bridge_moments, bridge_safe.
+
+The bridge-shaped preliminary conditional moments use these derivatives at zero of the endpoint-projected tilted matrix $T_{ij}(\eta)=\E_i[e^{\eta I}\mathbf 1_{\{\Pi(V')=v_j\}}]$, where $\Pi$ denotes stochastic rounding with clipping. Unreliable branches (probability below $10^{-12}$, nonpositive conditional mean, invalid second moment or nonfinite values) use the positive preliminary affine mean and zero preliminary conditional variance. Rescale row means to $M$, shrink deviations when needed to satisfy $S$, and allocate missing second moment. The archived proof gives a nonnegative row-feasibility correction: with $\bar v=\sum_j U_j v_j$ and $d_j=v_j-\bar v$, minimise $\sum U_j m_j^2$ subject to $m_j\ge0$, $\sum U_j m_j=M$, $\sum U_j d_jm_j=C$. The unconstrained affine solution is used if nonnegative, otherwise the positive-part affine solution is found by scalar root search. If infeasible, bisect the attainable fraction of $C$ towards zero. Orthogonally project the preliminary bridge mean minus the minimum-norm solution onto the null space of the two linear constraints; move along that direction as far as nonnegativity and the second-moment budget allow.
+
+For the production residual rule, let $b_j,s_j$ be the preliminary bridge conditional mean and second moment, $\rho_j^*=(s_j/b_j^2-1)^+$ for $b_j>0$, and $R=S-\sum_j U_jm_j^2$. Allocate conditional variance $m_j^2 r_j$ with $r_j=\rho_j^*R/\sum_kU_km_k^2\rho_k^*$ when the denominator is positive, and $r_j=R/\sum_kU_km_k^2$ otherwise. Set $\alpha_j=\min(1/2,\sqrt{r_j})$, $\beta_j=r_j/\alpha_j$ for $r_j>0$, and use $m_j(1-\alpha_j)$ and $m_j(1+\beta_j)$ with probabilities $\beta_j/(\alpha_j+\beta_j)$ and $\alpha_j/(\alpha_j+\beta_j)$. Use the point mass at $m_j$ when $r_j=0$. Group these points by stochastic rounding to $I_\ell=I_{\max}(\ell/L_{\mathrm{int}})^2$, where $I_{\max}$ is the largest support point in the root and regular cubatures. Also group the conditional means alone. The full grouped law has row second moment $S_{hi}$; the means-only grouped law has minimal row second moment $S_{lo}$ for those conditional means. Mix with fraction $\lambda=(S-S_{lo})/(S_{hi}-S_{lo})$ clipped to $[0,1]$ (zero if degenerate). The resulting nonnegative matrices $A_\ell$ preserve endpoint masses and conditional means and match the second moment if feasible. The code records infeasibilities; this is a moment-corrected cubature, not exact bridge sampling.
+
+
+\section{Proofs of the consistency and convergence results}\label{app:proofs}
+\subsection{Proof of Lemma~\ref{lem:price-stencil}}
+\begin{proof}
+In the non-fallback branch, the total rate contributing to coordinate $i$
+through axial and diagonal moves is $C_{ii}/\Delta_i^2$. The construction
+therefore gives the exact coordinate variances and cross-covariance
+$C_{xy}$. Its exponential first moment obeys
+\[
+\log\E[e^{\zeta_h^i}]=\mu_i h+\frac12C_{ii},
+\]
+whereas its ordinary mean is
+\[
+\E[\zeta_h^i]=
+\frac{\Delta_i}{\sinh\Delta_i}
+\left[\mu_i h+\frac12C_{ii}
+ -\frac{C_{ii}}{\Delta_i^2}(\cosh\Delta_i-1)\right]
+=\mu_i h+O((|\mu_i|h+C_{ii})\Delta_i^2).
+\]
+The sum of absolute third jump moments is $O(h\Delta_*)$, where
+$\Delta_* =\max(\Delta_x,\Delta_y)$, and the fourth centred moment is
+$O(h^2+h\Delta_*^2)$. Cauchy--Schwarz therefore gives a centred third
+absolute moment of order $O(h^{3/2}+h\Delta_*)$. Taylor expansion through
+second order gives the result. In the fallback branch, the added one-sided rate is $O(h/\Delta_i)$,
+so its fourth-cumulant contribution is $O(h\Delta_i^3)$. The total
+ordinary mean in that coordinate is $\mu_i h+O(h\Delta_i)$ and its
+additional variance is $O(h\Delta_i)$ when the drift and $C_{ii}/h$
+remain bounded. The same moment estimates and Taylor argument apply.
+\end{proof}
+
+\subsection{Proof of Proposition~\ref{prop:energy-consistency}}
+\begin{proof}
+The conditional CIR endpoint assumptions supply its first two infinitesimal
+moments. The cubature assumptions imply $I_h/h\to v$ in $L^2$ and
+$\E[I_h^2]=O(h^2)$ uniformly on compact sets. Conditional on $(V',I_h)$,
+write the unaliased stencil increment as $d_h+Q_h$, where $d_h$ is its
+conditional mean and $Q_h$ is centred. The intensity formula preceding
+Lemma~\ref{lem:price-stencil} gives, with $\mu=(\mu_X,\mu_Y)$,
+\[
+ |d_h-\mu h|\leq C\Delta_*(h+I_h),\qquad
+ \|\operatorname{Cov}(Q_h\mid V',I_h)-\Sigma(I_h,h)\|
+ \leq C\Delta_*(h+I_h),
+\]
+where $\Sigma$ has entries $C_{xx},C_{xy},C_{yy}$. Indeed the non-fallback
+mean error is $O(\Delta_*^2(h+I_h))$. In the fallback branch the residual
+$\mu_i h+C_{ii}/2-C_{ii}(\cosh\Delta_i-1)/\Delta_i^2$ is bounded by
+$C(h+I_h)$, and division by $|\operatorname{expm1}(\pm\Delta_i)|$ gives
+an additional rate of order $(h+I_h)/\Delta_i$. Its ordinary mean error
+and additional variance are bounded by $C\Delta_*(h+I_h)$. These bounds
+hold for every $I_h\geq0$, not only for $I_h=O(h)$.
+Consequently $\E|d_h|^2=O(h^2)$ and $\E[d_h]=\mu h+o(h)$.
+The centred fourth moment of a compound Poisson coordinate is its fourth
+cumulant plus three times the square of its variance. Its fourth cumulant
+is bounded by $\Delta_*^2$ times the variance. Thus
+\[
+ \E[\|Q_h\|^4\mid V',I_h]
+ \leq C\{(h+I_h)^2+\Delta_*^2(h+I_h)\},
+\]
+so $\E\|Q_h\|^4=O(h^2+\Delta_*^2h)=o(h)$ and $\E\|Q_h\|^2=O(h)$.
+The first two price moments divided by $h$ therefore converge to their
+coefficients in $\mathcal L_E$. The cross moments of $V'-v$ with $Q_h$
+vanish by conditioning, and those with $d_h$ are $O(h^{3/2})$ by
+Cauchy--Schwarz. This establishes all joint infinitesimal moments.
+
+For the Taylor remainder, set $W_h=(V'-v,Q_h)$ and $B_h=(0,d_h)$.
+Then $\E\|W_h\|^2=O(h)$, $\E\|W_h\|^4=o(h)$ and
+$\E\|B_h\|^2=O(h^2)$. For every $\epsilon>0$, use
+$\{\|W_h+B_h\|>\epsilon\}\subset
+\{\|W_h\|>\epsilon/2\}\cup\{\|B_h\|>\epsilon/2\}$,
+Markov's inequality and Cauchy--Schwarz to obtain
+\begin{align*}
+&\E[\|W_h+B_h\|^2\ind_{\{\|W_h+B_h\|>\epsilon\}}]\\
+&\quad\leq 2\E\|B_h\|^2+\frac{8}{\epsilon^2}\E\|W_h\|^4
+ +\frac{4}{\epsilon}(\E\|W_h\|^4\,\E\|B_h\|^2)^{1/2}=o(h).
+\end{align*}
+The second-order Taylor expansion with the modulus of continuity of the
+Hessian now has remainder $o(h)$: split at $\epsilon$, divide by $h$,
+and let $h\to0$ followed by $\epsilon\to0$. No fourth moment assumption
+on $I_h$ is required. The assumed operator errors transfer this limit to
+$\widehat{\mathcal E}_h$.
+\end{proof}
+
+\subsection{Proof of Lemma~\ref{lem:bellman-stability}}
+\begin{proof}
+For a continuation branch, add and subtract
+$\widehat{\mathcal P}_n V_{n+1}$, use the operator norm, and include the
+additive evaluation error. This gives the first inequality before
+same-date decisions. The maps $x\mapsto x^+$ and
+$(x,y)\mapsto\max(x,y)$ are 1-Lipschitz in the maximum norm. Same-date
+renewal uses a fresh active value with expiry strictly later than the current
+date; entry uses the already computed fresh active value. These operations
+are acyclic and do not amplify the successor error, while any cost errors
+along the same-date chain add. Thus the enlarged residual yields the first
+inequality for all modes. Iteration yields the second. The product bound
+follows from $1+Ch\leq e^{Ch}$. This estimate is not by itself a uniform
+stability proof on expanding domains, nor does it quantify the floating-point
+residual of the reported production runs.
+\end{proof}
+
+\subsection{Proof of Proposition~\ref{prop:fixed-calendar-convergence}}
+\begin{proof}
+Proceed backward over the fixed finite block calendar and the finite set
+of reachable cohorts. For exact successor $f$ and approximate successor
+$f_m$, decompose the transition error as
+$\mathcal P_{n,m}(f_m-f)+(\mathcal P_{n,m}-\mathcal P_n)f$.
+The second term converges by assumption. In the first, the contribution on
+any fixed compact is bounded by the uniform error there times
+$\mathcal P_{n,m}1$, locally uniformly bounded by the operator convergence
+for the constant function. The complement is bounded by the common growth
+envelope and the uniform weighted tail bound. Thus the first term converges
+locally uniformly as well. The source terms
+converge by assumption. At abandonment, renewal and entry dates, the maps
+$x\mapsto x^+$ and $(x,y)\mapsto\max(x,y)$ are continuous and
+1-Lipschitz, so convergence is preserved. Backward induction proves the
+claim. Uniform convergence of the action gaps on a compact set with a
+strictly positive lower bound on their absolute values preserves their signs.
+\end{proof}
+
+\section{Reproducibility and data provenance}\label{app:repro}
+The analysis uses MASE retail fuel prices, the Eurostat HICP series, calibrated model parameters, a Bloomberg-derived initial discount curve and the archived numerical solvers and comparators. Source tables and implementation records are retained in the research archive. The Eurostat JSON-stat snapshot and its normalised series are included in the reproducibility materials. The 358 monthly observations used in the analysis match the official Eurostat snapshot exactly. The MASE data are distributed under IODL 2.0 with source attribution. The reproducibility package contains the original MASE exports, data-cleaning scripts, numerical code and an illustrative flat-rate benchmark.
+
+Using the Eurostat-normalised HICP series, we re-evaluated all twelve recent $K=24$ likelihoods at the archived parameter values. The resulting BIC values match the archived values within $2.6\cdot10^{-12}$. This is a fixed-parameter likelihood check; it is not a new optimisation or a reconstruction of every stage of model selection. We also reproduced twelve exhaustive tree tests and six small-grid hybrid restrictions. The current package is not a complete reproduction of the production calculations and has not yet been deposited publicly. The production drivers, simulation comparators, structural tests and plotting inputs are retained in the private research archive.
+
+Bloomberg data were accessed through the University of Udine's institutional subscription. Bloomberg is the source of the raw market observations and the derived discount-curve inputs. The original workbook is not included in the current archive and will be added to the repository once it has been recovered. The derived curve and calibration outputs are documented separately. The illustrative flat-rate benchmark is not a substitute for the production Bloomberg curve.
+
+The full fine-grid comparison surface is not available locally; the aggregate fine-grid summary is transcribed from the completed production calculation. Read-only inspection on the cluster verified the saved root and selected checkpoints and confirmed successful scheduler accounting. The evidence archive retains the extraction transcript, coupled simulation protocol, simulation outputs, derived tables, targeted and full-policy primal--dual implementations, capture observer, file inventory and transcribed results. The 130 captured surfaces remain on the cluster. The independent raw-only replay uses the same archived fine-grid checkpoints; its terminal transcript and code are retained with the numerical evidence. The economic analysis uses fourteen additional intermediate-grid recursions, reuses the captured central surface and archived F1 roots, and retains the aggregate log, scenario rows, crossing summaries and scripts used to prepare and aggregate them. The four time-dependent entry slices were extracted from the verified central capture; their log-price knots, signed margins, extraction transcript and plotting code are archived. The full new surfaces and scheduler records remain on the cluster, so the tables in this supplement report the returned summaries rather than a new local run.
+
+
+\FloatBarrier
+\begingroup\footnotesize\setlength{\bibsep}{2pt}
+\begin{thebibliography}{99}\raggedright
+\bibitem[Camera dei deputati(2026)]{camera2026}
+Camera dei deputati (2026). Dossier D26157a, historical fiscal source recorded in the research archive. \url{https://documenti.camera.it/leg19/dossier/testi/D26157a.htm}.
+
+\bibitem[Ethier and Kurtz(1986)]{ethierKurtz}
+Ethier, Stewart N. and Kurtz, Thomas G. (1986). \emph{Markov Processes: Characterization and Convergence}. John Wiley \& Sons, New York. \url{https://doi.org/10.1002/9780470316658}.
+
+\bibitem[Eurostat(2026)]{hicp}
+Eurostat (2026). Harmonised index of consumer prices (HICP) -- ECOICOP version 2 -- indices and rates of change, monthly data. Dataset \texttt{prc\_hicp\_minr}; Italy, all-items, monthly index (2025=100); data update 1 December 2026. \url{https://doi.org/10.2908/prc_hicp_minr}.
+
+\bibitem[Kushner and Dupuis(2001)]{kushnerDupuis}
+Kushner, Harold J. and Dupuis, Paul (2001). \emph{Numerical Methods for Stochastic Control Problems in Continuous Time}, 2nd ed. Springer, New York. \url{https://doi.org/10.1007/978-1-4613-0007-6}.
+
+\bibitem[MASE(n.d.)]{masemethod}
+MASE (n.d.). Weekly and monthly fuel price methodology. Monthly: \url{https://sisen.mase.gov.it/dgsaie/prezzi-mensili-carburanti}; historical access 8 December 2026. \url{https://sisen.mase.gov.it/dgsaie/prezzi-settimanali-carburanti}.
+
+\bibitem[Ministero dell'Ambiente e della Sicurezza Energetica(n.d.)]{mase}
+Ministero dell'Ambiente e della Sicurezza Energetica (n.d.). Prezzi dei carburanti: open data. Archived source. \url{https://sisen.mase.gov.it/dgsaie/open-data}.
+\end{thebibliography}\endgroup
+\end{document}

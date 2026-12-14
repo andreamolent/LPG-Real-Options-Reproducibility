@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.nbc
+*.nbi
+.venv/
+output/
+*.bin
+*.aux
+*.log
+*.out
+*.synctex.gz
+.DS_Store
+Thumbs.db

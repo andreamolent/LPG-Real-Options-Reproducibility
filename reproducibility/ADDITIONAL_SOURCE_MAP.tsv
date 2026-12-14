@@ -1,0 +1,10 @@
+path	archived_source	sha256
+code/session57/c_solver/BINARY_FORMAT.md	GPL_materiale_redazionale82(1).zip:sources/session57/c_solver/BINARY_FORMAT.md	7a642dda5a7a46b6859e9735f3150cb092301a47ccc73c5747533b357ad644a8
+code/session57/c_solver/solver.c	GPL_materiale_redazionale82(1).zip:sources/session57/c_solver/solver.c	10a16e5ba8daf7b3536cd8f3e536e41a898fd947fa024f4dbc7798dd24960740
+code/session57/c_solver/fftw_compat.h	GPL_materiale_redazionale82(1).zip:sources/session57/c_solver/fftw_compat.h	7dac401ec8d9af796fb511e9a05fc24d51d11c269f427fc99ea50d64dc87e14b
+code/session57/c_solver/compare_archived.py	GPL_materiale_redazionale82(1).zip:sources/session57/c_solver/compare_archived.py	b50cfa2b424026dce15af32c783ad0f7282fbd0fc24b43ae7ef61bbb8852a93a
+code/session57/c_solver/budget_from_binary.py	GPL_materiale_redazionale82(1).zip:sources/session57/c_solver/budget_from_binary.py	c785938da91b5275f5c8b21861990b845b1c4d9f065825b5308928a9fb92e1c1
+data/HICP_Eurostat_2026-12-01/eurostat_raw.json	Author-supplied Eurostat JSON-stat response; dataset prc_hicp_minr, metadata update 2026-12-01
+data/HICP_Eurostat_2026-12-01/hicp_normalized.csv	358-month normalized HICP sample, 1997-01 to 2026-10
+data/HICP_Eurostat_2026-12-01/provenance.json	Source query, dataset timestamp and SHA-256 provenance
+reference/HICP_RECONCILIATION.md	Exact 358-month comparison with archived historical series and fixed-parameter likelihood replay

@@ -1,0 +1,78 @@
+{
+  "kalman_common": {
+    "kr": 0.01567624783351376,
+    "sr": 0.007610027950061586,
+    "tree": [
+      {
+        "N": 18,
+        "max_curve_error": 3.3306690738754696e-16,
+        "first_short_rate": 0.028961077793055186,
+        "last_shift": 0.04038517585923078,
+        "df18": 0.5578586031061088,
+        "max_pchip_loglinear_difference": 0.0003460610931115271
+      },
+      {
+        "N": 36,
+        "max_curve_error": 3.3306690738754696e-16,
+        "first_short_rate": 0.027889361080176013,
+        "last_shift": 0.040380880668408455,
+        "df18": 0.5578586031061081,
+        "max_pchip_loglinear_difference": 0.0003460610931115271
+      },
+      {
+        "N": 72,
+        "max_curve_error": 4.440892098500626e-16,
+        "first_short_rate": 0.026960506354299325,
+        "last_shift": 0.04035740236745586,
+        "df18": 0.5578586031061085,
+        "max_pchip_loglinear_difference": 0.0003460610931115271
+      },
+      {
+        "N": 144,
+        "max_curve_error": 6.661338147750939e-16,
+        "first_short_rate": 0.02636364610665498,
+        "last_shift": 0.04034032240854721,
+        "df18": 0.5578586031061091,
+        "max_pchip_loglinear_difference": 0.0003483790538001408
+      }
+    ]
+  },
+  "projection_common": {
+    "kr": 0.12205723933623977,
+    "sr": 0.006248025067740843,
+    "tree": [
+      {
+        "N": 18,
+        "max_curve_error": 2.220446049250313e-16,
+        "first_short_rate": 0.028961077793055186,
+        "last_shift": 0.0349328707198408,
+        "df18": 0.5578586031061087,
+        "max_pchip_loglinear_difference": 0.0003460610931115271
+      },
+      {
+        "N": 36,
+        "max_curve_error": 4.440892098500626e-16,
+        "first_short_rate": 0.027889361080176013,
+        "last_shift": 0.03461213566078829,
+        "df18": 0.5578586031061084,
+        "max_pchip_loglinear_difference": 0.0003460610931115271
+      },
+      {
+        "N": 72,
+        "max_curve_error": 4.440892098500626e-16,
+        "first_short_rate": 0.026960506354299325,
+        "last_shift": 0.03442968630810584,
+        "df18": 0.5578586031061084,
+        "max_pchip_loglinear_difference": 0.0003460610931115271
+      },
+      {
+        "N": 144,
+        "max_curve_error": 5.551115123125783e-16,
+        "first_short_rate": 0.02636364610665498,
+        "last_shift": 0.03433293936212927,
+        "df18": 0.5578586031061084,
+        "max_pchip_loglinear_difference": 0.0003483790538001408
+      }
+    ]
+  }
+}

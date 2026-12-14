@@ -1,0 +1,23 @@
+{
+  "source_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?lang=EN&freq=M&unit=I25&coicop18=TOTAL&geo=IT",
+  "mode": "JSON-stat response supplied by the author; source metadata and requested dimensions validated; direct HTTP retrieval was not performed in the preparation environment",
+  "processed_utc": "2026-12-14T15:31:03.254289+00:00",
+  "dataset_updated": "2026-12-01T11:00:00+0100",
+  "raw_sha256": "edaf86644c3bebd70eecfe5d9f0da8a3d1953931bd51877eb3c949b6f6d05f83",
+  "normalized_sha256": "ef9439c1de502308ceba97976295e6b204eb6b042cee108ddec8a0f3aed4773c",
+  "rows": 358,
+  "flags": 0,
+  "response_observations": 371,
+  "response_start": "1996-01",
+  "response_end": "2026-11",
+  "used_observations": 358,
+  "used_start": "1997-01",
+  "used_end": "2026-10",
+  "archived_transcription_comparison": "358/358 exact matches; zero missing months; zero numerical mismatches",
+  "excluded_latest_observation": {
+    "date": "2026-11",
+    "value": 105.9,
+    "status": "e",
+    "meaning": "estimated"
+  }
+}

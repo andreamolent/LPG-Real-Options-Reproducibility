@@ -1,0 +1,27 @@
+{
+  "weekly": {
+    "rows": 1107,
+    "first": "2005-01-03",
+    "last": "2026-12-07",
+    "max_abs_error": 4.440892098500626e-16
+  },
+  "monthly": {
+    "rows": 354,
+    "first": "1997-06-01",
+    "last": "2026-11-01",
+    "max_abs_error": 4.440892098500626e-16
+  },
+  "fiscal_weekly": {
+    "changed_rows": 4
+  },
+  "fiscal_monthly": {
+    "changed_rows": 2
+  },
+  "tiny": {
+    "cases": 12,
+    "comparisons": 575,
+    "policies": 4113,
+    "max_enumeration_error": 1.7763568394002505e-15,
+    "max_replay_error": 1.7763568394002505e-15
+  }
+}
