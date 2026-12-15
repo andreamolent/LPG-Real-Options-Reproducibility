@@ -1,0 +1,56 @@
+weekly {'rows': 1107, 'first': '2005-01-03', 'last': '2026-12-07', 'max_abs_error': 4.440892098500626e-16} {'changed_rows': 4}
+monthly {'rows': 354, 'first': '1997-06-01', 'last': '2026-11-01', 'max_abs_error': 4.440892098500626e-16} {'changed_rows': 2}
+{'case': 0, 'N': 3, 'life': 1, 'renewal': False, 'comparisons': 40, 'policies': 146, 'enumeration_error': np.float64(1.7763568394002505e-15), 'replay_error': np.float64(4.440892098500626e-16), 'audit': 8.881784197001252e-16, 'install': np.float64(1.0), 'renew': np.float64(0.0), 'abandon': 0.0, 'never': np.float64(0.0), 'active_terminal': np.float64(1.0), 'mass_error': 0.0, 'negative_mass': 0.0}
+{'case': 1, 'N': 3, 'life': 2, 'renewal': True, 'comparisons': 48, 'policies': 480, 'enumeration_error': np.float64(8.881784197001252e-16), 'replay_error': np.float64(0.0), 'audit': 5.551115123125783e-16, 'install': np.float64(0.3695375136493282), 'renew': np.float64(0.0), 'abandon': 0.0, 'never': np.float64(0.6304624863506716), 'active_terminal': np.float64(0.36953751364932824), 'mass_error': np.float64(2.220446049250313e-16), 'negative_mass': 0.0}
+{'case': 2, 'N': 3, 'life': 3, 'renewal': True, 'comparisons': 56, 'policies': 444, 'enumeration_error': np.float64(1.7763568394002505e-15), 'replay_error': np.float64(8.881784197001252e-16), 'audit': 1.6653345369377348e-15, 'install': np.float64(1.0), 'renew': np.float64(0.0), 'abandon': 0.24008687698447284, 'never': np.float64(0.0), 'active_terminal': np.float64(0.7599131230155272), 'mass_error': np.float64(1.1102230246251565e-16), 'negative_mass': 0.0}
+{'case': 3, 'N': 3, 'life': 5, 'renewal': False, 'comparisons': 72, 'policies': 528, 'enumeration_error': np.float64(8.881784197001252e-16), 'replay_error': np.float64(8.881784197001252e-16), 'audit': 1.7763568394002505e-15, 'install': np.float64(1.0), 'renew': np.float64(0.0), 'abandon': 0.0, 'never': np.float64(0.0), 'active_terminal': np.float64(0.9999999999999999), 'mass_error': np.float64(1.1102230246251565e-16), 'negative_mass': 0.0}
+{'case': 4, 'N': 3, 'life': 1, 'renewal': True, 'comparisons': 40, 'policies': 308, 'enumeration_error': np.float64(8.881784197001252e-16), 'replay_error': np.float64(4.440892098500626e-16), 'audit': 9.43689570931383e-16, 'install': np.float64(1.0), 'renew': np.float64(1.6186981027311367), 'abandon': 0.38130189726886343, 'never': np.float64(0.0), 'active_terminal': np.float64(0.6186981027311366), 'mass_error': 0.0, 'negative_mass': 0.0}
+{'case': 5, 'N': 3, 'life': 2, 'renewal': True, 'comparisons': 48, 'policies': 480, 'enumeration_error': np.float64(8.881784197001252e-16), 'replay_error': np.float64(8.881784197001252e-16), 'audit': 1.3322676295501878e-15, 'install': np.float64(1.0), 'renew': np.float64(0.4455446510621856), 'abandon': 0.5544553489378146, 'never': np.float64(0.0), 'active_terminal': np.float64(0.44554465106218555), 'mass_error': np.float64(2.220446049250313e-16), 'negative_mass': 0.0}
+{'case': 6, 'N': 3, 'life': 3, 'renewal': False, 'comparisons': 56, 'policies': 288, 'enumeration_error': 0.0, 'replay_error': np.float64(0.0), 'audit': 0.0, 'install': np.float64(1.0), 'renew': np.float64(0.0), 'abandon': 0.0, 'never': np.float64(0.0), 'active_terminal': np.float64(1.0), 'mass_error': 0.0, 'negative_mass': 0.0}
+{'case': 7, 'N': 3, 'life': 5, 'renewal': True, 'comparisons': 72, 'policies': 684, 'enumeration_error': np.float64(8.881784197001252e-16), 'replay_error': np.float64(0.0), 'audit': 7.771561172376096e-16, 'install': np.float64(1.0), 'renew': np.float64(0.0), 'abandon': 0.29506575821058134, 'never': np.float64(0.0), 'active_terminal': np.float64(0.7049342417894189), 'mass_error': np.float64(2.220446049250313e-16), 'negative_mass': 0.0}
+{'case': 8, 'N': 3, 'life': 1, 'renewal': True, 'comparisons': 40, 'policies': 308, 'enumeration_error': np.float64(2.7755575615628914e-17), 'replay_error': np.float64(0.0), 'audit': 1.1102230246251565e-16, 'install': np.float64(1.0), 'renew': np.float64(1.4784132809021502), 'abandon': 0.5215867190978498, 'never': np.float64(0.0), 'active_terminal': np.float64(0.47841328090215013), 'mass_error': 0.0, 'negative_mass': 0.0}
+{'case': 9, 'N': 3, 'life': 2, 'renewal': False, 'comparisons': 48, 'policies': 282, 'enumeration_error': 0.0, 'replay_error': np.float64(0.0), 'audit': 4.440892098500626e-16, 'install': np.float64(1.0), 'renew': np.float64(0.0), 'abandon': 1.0, 'never': np.float64(0.0), 'active_terminal': np.float64(0.0), 'mass_error': 0.0, 'negative_mass': 0.0}
+{'case': 10, 'N': 4, 'life': 1, 'renewal': True, 'comparisons': 25, 'policies': 75, 'enumeration_error': np.float64(1.7763568394002505e-15), 'replay_error': np.float64(1.7763568394002505e-15), 'audit': 1.7763568394002505e-15, 'install': np.float64(1.0), 'renew': np.float64(3.0), 'abandon': 0.0, 'never': np.float64(0.0), 'active_terminal': np.float64(0.9999999999999999), 'mass_error': np.float64(1.1102230246251565e-16), 'negative_mass': 0.0}
+{'case': 11, 'N': 4, 'life': 2, 'renewal': True, 'comparisons': 30, 'policies': 90, 'enumeration_error': 0.0, 'replay_error': np.float64(0.0), 'audit': 0.0, 'install': np.float64(0.0), 'renew': np.float64(0.0), 'abandon': 0.0, 'never': np.float64(0.9999999999999999), 'active_terminal': np.float64(0.0), 'mass_error': np.float64(1.1102230246251565e-16), 'negative_mass': 0.0}
+disconnected 0.5 -0.3 -0.3
+disconnected 1.5 0.24185792652139998 0.24185792652139998
+disconnected 3 -0.6742292223424311 -0.6742292223424311
+disconnected 6 2.9975950816683152 2.9975950816683223
+{
+  "weekly": {
+    "rows": 1107,
+    "first": "2005-01-03",
+    "last": "2026-12-07",
+    "max_abs_error": 4.440892098500626e-16
+  },
+  "monthly": {
+    "rows": 354,
+    "first": "1997-06-01",
+    "last": "2026-11-01",
+    "max_abs_error": 4.440892098500626e-16
+  },
+  "fiscal_weekly": {
+    "changed_rows": 4
+  },
+  "fiscal_monthly": {
+    "changed_rows": 2
+  },
+  "tiny": {
+    "cases": 12,
+    "comparisons": 575,
+    "policies": 4113,
+    "max_enumeration_error": 1.7763568394002505e-15,
+    "max_replay_error": 1.7763568394002505e-15
+  }
+}
+{"T": 1, "phase": 0, "steps": 2, "calendar": 1, "nx": 9, "dx": 0.15, "Kcir": 12, "L": 24, "v0": 1, "vmax": 48, "km": 7500, "scenario": "central53", "age_profile": false, "no_renew": false, "probe_reference": "output/c_smoke/probe_reference.bin", "output": "output/c_smoke/model.bin", "estimated_peak_value_bytes": 109512, "propagations": 4, "curve_error": 1.1102230246251565e-16, "seconds": 0.12374576499999534, "bytes": 1799548, "sha256": "411c19b4a169a2378529c1a38a68ed6e760a8f03f21d10d49df5f05893d5f5c4", "fft_base_bytes": 15991968, "fft_scratch_per_thread_bytes": 566432, "largest_rate_width": 5, "max_value_bytes": 42120, "format": "GPLC0001", "provenance": "session53/regions53.py; session37 Three-bridge; session13 curve; session26 Heston K24"}
+START N=2 nx=9 nv=13 threads=1 disk=0
+date=1 calls=1 elapsed=0.059
+ROOT value=0 immediate=-1393.5975069415085 wait=0 gap=-1393.5975069415085
+date=0 calls=4 elapsed=0.097
+DONE calls=4 seconds=0.096960 peak_value_bytes=109512 read_bytes=0 write_bytes=0 rss_KiB=19584
+PROBE n=0 seconds=0.002418 entries=81
+PROBE n=1 seconds=0.009853 entries=1053
+PROBE_DONE rss_KiB=19456
+PASS: C/Python energy probe, max absolute error 1.3322676295501878e-15
+Root rows 81 columns ['i', 'j', 'x', 'y', 'immediate', 'wait', 'value', 'gap']

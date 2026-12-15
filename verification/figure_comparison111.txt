@@ -1,0 +1,6 @@
+All four vector figures regenerated from the archived data.
+boundaries97: 1800 x 810, differing pixels=0
+entry_margin95: 1800 x 810, differing pixels=0
+mileage97: 1800 x 810, differing pixels=0
+regions98: 1800 x 1365, differing pixels=0
+PASS: all four archived PNGs reproduced; generated PDFs present.

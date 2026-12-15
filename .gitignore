@@ -7,6 +7,9 @@ output/
 *.bin
 *.aux
 *.log
+# Preserve the two archived verification logs listed in the manifest.
+!reproducibility/tests/c_smoke.log
+!reproducibility/tests/fetch_hicp_synthetic.log
 *.out
 *.synctex.gz
 .DS_Store

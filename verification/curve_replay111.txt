@@ -1,0 +1,8 @@
+Snapshot/history matches: 21 max error: 0.0
+years 3.3334446314370325e-14
+par_decimal 3.469446951953614e-18
+zero_cc_decimal 4.999126113069963e-14
+discount_factor 4.1799896877137144e-13
+df_unit_accrual 4.714006962558415e-13
+Solver zero-rate maximum error: 4.85722573273506e-17
+PASS: private curve replay; no rate parameters refitted.

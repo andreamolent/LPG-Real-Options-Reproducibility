@@ -5,6 +5,7 @@ Run from any directory: python plot99.py
 """
 from pathlib import Path
 import csv
+import os
 import json
 import numpy as np
 from scipy.interpolate import RegularGridInterpolator
@@ -16,7 +17,7 @@ from matplotlib.patches import Patch
 from matplotlib.ticker import FormatStrFormatter, FixedLocator
 
 ROOT = Path(__file__).resolve().parent
-OUT = ROOT / 'figures'
+OUT = Path(os.environ.get('LPG_FIGURE_OUT', str(ROOT / 'figures')))
 OUT.mkdir(exist_ok=True)
 plt.rcParams.update({
     'text.usetex': True,

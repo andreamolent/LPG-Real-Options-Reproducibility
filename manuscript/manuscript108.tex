@@ -788,7 +788,11 @@ The economic results depend on the assumed zero energy-risk premium, full inform
 The accompanying supplement contains the technical proofs, full empirical specification, additional numerical diagnostics, simulation protocols and data-provenance record.
 
 \section*{Reproducibility and data availability}
-The MASE fuel-price data are available under the Italian Open Data License 2.0 (IODL 2.0). The replication materials include the HICP sample and its Eurostat JSON-stat source snapshot (dataset \texttt{prc\_hicp\_minr}, updated on 1 December 2026). All 358 observations used in the paper match the official snapshot exactly. The current repository contains the data-cleaning scripts, the fixed-parameter likelihood check and selected numerical benchmarks, but it does not yet reproduce the full production valuations. Bloomberg data were accessed through the University of Udine's institutional subscription. The raw observations and derived discount curve are documented separately. Their public distribution is subject to the applicable data-use terms. The source attribution is: \emph{Source: Bloomberg, data accessed through the University of Udine institutional subscription.} The original workbook is not yet included in the current archive. The full production surfaces remain on the cluster. A public repository and DOI will be provided with the archival release. See Supplement~\ref{app:repro}.
+The replication materials comprise the MASE fuel-price exports (IODL 2.0), the Eurostat HICP sample and its JSON-stat source snapshot (dataset \texttt{prc\_hicp\_minr}, updated on 1 December 2026), and the original Bloomberg workbook, derived discount curve and rate-calibration outputs. All 358 monthly HICP observations used in the paper match the official snapshot exactly. The Bloomberg workbook has been recovered and verified against its original SHA-256 checksum. The source attribution is: \emph{Source: Bloomberg, data accessed through the University of Udine institutional subscription.} The package includes source code, fixed-parameter likelihood checks, illustrative numerical benchmarks and scripts that regenerate the figures from archived results. Full production policy surfaces and operator binaries are not included. Applicable software and data-use terms are documented separately. The version-specific replication archive is identified by DOI \url{https://doi.org/10.5281/zenodo.25231613} \citep{replicationArchive}. See Supplement~\ref{app:repro}.
+
+
+\section*{Funding and use of generative AI}
+The author received no specific funding for this research. ChatGPT (OpenAI) assisted with research-code development, numerical checks, manuscript drafting and editing, and preparation of the replication materials. The author is responsible for the scientific content.
 
 
 \FloatBarrier
@@ -888,6 +892,9 @@ McDonald, Robert and Siegel, Daniel (1986). The value of waiting to invest. \emp
 
 \bibitem[Ministero dell'Ambiente e della Sicurezza Energetica(n.d.)]{mase}
 Ministero dell'Ambiente e della Sicurezza Energetica (n.d.). Prezzi dei carburanti: open data. Archived source. \url{https://sisen.mase.gov.it/dgsaie/open-data}.
+
+\bibitem[Molent(2026)]{replicationArchive}
+Molent, Andrea (2026). Real options with endogenous technical expiry: a hybrid numerical approach to LPG conversion -- Reproducibility package (version 1.0.0). Zenodo. \url{https://doi.org/10.5281/zenodo.25231613}.
 
 \bibitem[Midas(n.d.)]{midas}
 Midas (n.d.). Sostituzione bombola GPL. Indicative service prices; accessed 14 December 2026. \url{https://www.midas.it/manutenzione-auto/sostituzione-bombola-gpl}.

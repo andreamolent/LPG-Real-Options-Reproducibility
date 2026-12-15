@@ -1,10 +1,12 @@
 cff-version: 1.2.0
-message: "Please cite the exact archival release and associated article when available."
-title: "LPG Real Options: Replication Materials"
+message: "Please cite the exact Zenodo release and associated article when available."
+title: "Real options with endogenous technical expiry: a hybrid numerical approach to LPG conversion — Reproducibility package"
 authors:
   - family-names: Molent
     given-names: Andrea
     affiliation: University of Udine
     orcid: "https://orcid.org/0000-0002-0887-826X"
-version: "0.109-review"
+version: "1.0.0"
 type: software
+repository-code: "https://github.com/andreamolent/LPG-Real-Options-Reproducibility"
+doi: "10.5281/zenodo.25231613"
