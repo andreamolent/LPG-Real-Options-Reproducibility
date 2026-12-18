@@ -1,0 +1,259 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,graphicx,enumitem}
+\usepackage{xurl,hyperref}
+\usepackage[T1]{fontenc}
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Q}{\widehat{\mathbb Q}}
+\newcommand{\pos}[1]{\left[#1\right]^+}
+\newcommand{\R}{\mathbb R}
+\title{Optimal Timing of LPG Conversion and Tank Replacement under Stochastic Fuel Prices: A Hybrid Real Options Approach}
+\author{Anonymous working draft}
+\date{8 December 2026 -- internal research draft, not for submission}
+\begin{document}
+\maketitle
+\begin{abstract}
+We formulate the conversion of a petrol vehicle to liquefied petroleum gas (LPG) as a finite-horizon investment problem with irreversible entry, fuel-choice flexibility, permanent cessation and renewal at a prescribed tank-expiry date. Correlated retail fuel costs are reconstructed from a bivariate stochastic-volatility model and nominal taxes, with a separate stochastic discounting factor. An absolute-expiry dynamic program removes unreachable technical-age cohorts. A positive hybrid tree--finite-difference transition with a moment-matching quadrature for integrated variance supplies the numerical approximation. Independent simulation and information relaxation yield bounds for individual initial actions as well as for the value of the problem on the simulated decision calendar. An Italian case study illustrates the distinction between expected net present value and optimal timing, and the sensitivity of the decisions to installation, tank replacement and mileage-dependent maintenance costs. Results reported here are preliminary numerical experiments; full joint mesh convergence and calibration robustness remain under investigation.
+\end{abstract}
+\noindent\textbf{Keywords:} real options; optimal stopping; fuel conversion; technical expiry; stochastic volatility; information relaxation.
+
+\section{Introduction}
+A petrol vehicle can be converted into a dual-fuel vehicle without replacing the vehicle itself. The economic benefit is not a deterministic fuel-price spread: the owner can defer the investment, use the cheaper fuel once the conversion has been made, and decide whether to pay for a new LPG tank when the current one reaches its technical expiry. The remaining economic lifetime of the vehicle limits all of these choices. A positive expected discounted saving is therefore not sufficient to establish that immediate conversion is optimal.
+
+Fuel-choice flexibility has already been valued using real options. Bastian-Pinto, Brand\~ao and Alves \cite{bastian} consider Brazilian ethanol--petrol flex-fuel cars and compare diffusion specifications; Kr\"uger and Haglund \cite{kruger} examine the corresponding European application. LPG conversion feasibility has been studied through discounted cash-flow indicators and sensitivity analysis \cite{widodo,rosyidi}. Fleet replacement and leasing under alternative-fuel uncertainty are investigated by Ansaripoor and Oliveira \cite{ansaripoor}. We do not claim novelty for the real-option interpretation of fuel switching, nor for the general concept of stochastic asset replacement. Renewal as a real option and finite project life have already been studied \cite{reindorp,gryglewicz}; disconnected investment regions are also known for alternative projects \cite{decamps}. Our narrower question is how a fixed vehicle horizon, a technical expiry measured from the endogenous conversion date, and an operating/cessation decision interact. We study the value and the geometry of the resulting decision regions, and develop a numerical implementation that explicitly exploits the expiry structure. The hybrid method follows the approach of Briani, Caramellino and Zanette \cite{bcz1,bcz2}; the simulation bounds follow Andersen and Broadie \cite{ab} and the general information-relaxation framework of Brown, Smith and Sun \cite{bss}.
+
+\section{Economic environment and valuation}
+Let $T$ denote remaining economic vehicle life and $L$ the prescribed tank life. The vehicle is otherwise held fixed: there is no endogenous purchase of a replacement car. A single conversion may be undertaken at $\tau<T$. If active at $\tau+jL<T$, the owner either replaces the tank or ceases LPG operation. Voluntary cessation is permanent; reinstallation is excluded. No cost is charged at terminal time and there is no incremental salvage value. The baseline uses costless economic cessation, not costless physical removal; if administrative or removal costs are required, a separate exit-cost model is necessary. The driver may still use petrol while the LPG installation is active, and maintenance is incurred throughout active ownership, even when petrol is temporarily chosen.
+
+Let $X,Y$ be log real, pre-tax retail petrol and LPG prices. The physical energy law is
+\begin{align}
+ dX_t&=\mu_X\,dt+a\sqrt{V_t}\,dW_t^X+b\,dW_t^I,\\
+ dY_t&=\mu_Y\,dt+c\sqrt{V_t}\,dW_t^Y,\\
+ dV_t&=\kappa(1-V_t)\,dt+\xi\sqrt{V_t}\,dB_t,
+\end{align}
+where $d[W^X,W^Y]_t=\rho\,dt$, and the remaining cross-correlations are zero. The initial real price levels are positive. $V$ is nonnegative, with a possible attainable but nonabsorbing zero boundary. Let $Z$ be an independent Ornstein--Uhlenbeck rate factor under a chosen bond-pricing law $\mathbb Q_r$:
+\[dZ_t=-\kappa_r Z_t\,dt+\sigma_r\,dW^r_t,\qquad r_t=\phi(t)+Z_t.\]
+The deterministic shift fits the initial discount curve. Write $D_{t,s}=\exp(-\int_t^s r_u\,du)$. We adopt the linear valuation law $\Q=\mathbb P_E\otimes\mathbb Q_r$, retaining the physical energy law. Conditional on equivalence of the rate pricing and physical laws and on independence, this is a pricing measure for the stipulated traded bond market: rate martingales remain martingales after enlargement by the independent energy filtration. Retail fuel prices are not assumed tradable. In particular, this is a zero-energy-risk-premium modelling convention, not a unique arbitrage price for household investment or a utility-based certainty equivalent. Full state information (including $V$) is another modelling assumption; filtered or partially observed policies are not treated here.
+
+For deterministic inflation index $H(t)=e^{\pi t}$ and nominal excise $e_i$, VAT rate $\nu$, the prices paid at the pump are
+\[P_t=(H(t)e^{X_t}+e_P)(1+\nu),\qquad G_t=(H(t)e^{Y_t}+e_G)(1+\nu).\]
+Let $k(t)$ be annual kilometres and $c_P,c_G$ litres per 100 km. If $f$ is the equivalent fraction of distance driven using petrol even in the LPG mode, the gross instantaneous saving relative to petrol-only driving is
+\[S_t=\frac{(1-f)k(t)}{100}(c_P P_t-c_G G_t).\]
+With costless fuel choice, the net active cash-flow rate is
+\[g_t=\pos{S_t}-e^{\pi t}(m_0+m_1 k(t)).\]
+Installation and renewal costs are $K(t)=K_0 e^{\pi t}$ and $K^R(t)=K^R_0 e^{\pi t}$. We compare exogenous mileage scenarios, not a causal change in kilometres after conversion. The maintenance term is incremental relative to conventional petrol ownership; the tank is charged separately. Coefficients describe expected deterministic allowances, not a fitted model of failure intensity.
+
+For an admissible strategy with final active cessation time $\sigma$, its value is
+\[\E^{\Q}\left[\int_\tau^\sigma D_{0,s}g_s\,ds-D_{0,\tau}K(\tau)-\sum_{j\ge1:\ \tau+jL<\sigma}D_{0,\tau+jL}K^R(\tau+jL)\right].\]
+Never investing has value zero. All decisions use the available information at their dates. In the baseline $\sigma\le T$ and renewal never extends $T$.
+
+\section{Well-posedness and structural results}
+For $I_t=\int_0^t V_s ds$, the conditional log-price increments are Gaussian with covariance
+\[ I_t\begin{pmatrix}a^2&\rho ac\\\rho ac&c^2\end{pmatrix}+t\begin{pmatrix}b^2&0\\0&0\end{pmatrix}.\]
+For $(u,w,z)$ in the finite-transform domain the joint transform equals
+\[\E[e^{u(X_t-X_0)+w(Y_t-Y_0)+zV_t}]=e^{(u\mu_X+w\mu_Y+u^2b^2/2)t+A(t)+B(t)V_0},\]
+where $B'=q-\kappa B+\xi^2B^2/2$, $B(0)=z$, $A'=\kappa B$, $A(0)=0$ and $q=(u^2a^2+2uw\rho ac+w^2c^2)/2$. For $z=0$, a sufficient global moment condition is $q<\kappa^2/(2\xi^2)$. In both case-study calibrations $2a^2$ and $2c^2$ are strictly below this threshold. Conditioning on the variance path and applying the Brownian reflection bound gives finite second moments of the suprema of price levels on $[0,T]$. The independent Gaussian rate block has finite moments of every positive order of $\sup D_{0,t}$. Since all deterministic coefficients are bounded on the finite horizon, the strategy payoffs admit a common square-integrable dominating variable. This establishes finite values, and supports the exact-model calendar approximation below; it does not prove a uniform moment bound for an exhausting sequence of numerical grids.
+
+\subsection{Absolute-expiry Bellman equations}
+Let $t_n=nh$ and $L=\ell h$, $T=Nh$. For the exact law define the positive operators $\mathcal P_n f=\E[D_{t_n,t_{n+1}} f(\mathsf X_{n+1})\mid\mathsf X_n]$ and $C_n=\E[\int_{t_n}^{t_{n+1}}D_{t_n,s}g_s\,ds\mid\mathsf X_n]$. Here $\mathsf X=(V,Z,X,Y)$. The same equations apply on a positive numerical kernel with its corresponding approximate source. Let $A$ be the value of an active installation with no expiry before terminal time, $J^u$ the value of an active unit with absolute expiry index $u$, and $F$ the uninstalled value. Terminal values are zero. On decision dates,
+\begin{align}
+ A_n&=\pos{C_n+\mathcal P_n A_{n+1}},\\
+ J_n^u&=\pos{C_n+\mathcal P_n J_{n+1}^u}, \quad n<u<N,\\
+ J_u^u&=\pos{J_u^{u+\ell}-K^R(t_u)},\quad u<N,\\
+ F_n&=\max\{J_n^{n+\ell}-K(t_n),\mathcal P_n F_{n+1}\}.
+\end{align}
+For $u\ge N$, $J_n^u=A_n$. At dates with no voluntary stopping opportunity, the relevant positive part is removed; renewal at an actual expiry remains mandatory for continued operation. At dates without installation opportunities $F_n=\mathcal P_n F_{n+1}$. Strict inequalities define the investment and renewal choices; the alternative is taken on a tie. Finite backward induction proves the equations and yields a measurable Markov policy. Positivity of $K$ ensures that a newly converted owner does not pay solely to cease immediately. The same applies to a positive renewal cost.
+
+\begin{proposition}[Reachable expiry schedule]
+Let $\mathcal D_I$ be the installation calendar. The only possible pre-terminal expiries are in $\mathcal E=\{s+j\ell<N:s\in\mathcal D_I,\ j\ge1\}$. A backward scheme retaining only the active cohorts over their technical lifetime and the no-expiry alias requires at most $2N+\ell|\mathcal E|$ applications of $\mathcal P_n$, excluding source construction. If $N\le2\ell$, the cohorts can be evaluated on separate descending expiry diagonals with a constant number of simultaneous value tensors.
+\end{proposition}
+\begin{proof}
+The next expiry of each retained cohort is either another member of $\mathcal E$ or at or after $N$. The latter case is exactly $A$, by induction from terminal time. For each pre-terminal expiry $u$ only the $\ell$ preceding intervals can be used by a cohort with that expiry. The unrestricted rolling algorithm thus requires at most $\ell|\mathcal E|$ cohort propagations and $N$ each for $A,F$. If $N\le2\ell$, the successor at any pre-terminal expiry aliases $A$. For descending installation dates, the late-installation values of $A$ are needed at $n\ge N-\ell$, whereas the earlier cohorts need $A$ at their expiry $u=n+\ell\ge\ell$. At most two descending sweeps of $A$ are needed; their combined lengths are no greater than $N$. Propagate one cohort at a time and discard it after updating $F_n$. This achieves the stated bound with a constant number of rolling tensors.\end{proof}
+
+\begin{proposition}[Convexity and decision geometry]
+For fixed variance and rate state, the exact finite-calendar values $F,A,J^u$ are jointly convex in the two real net price levels and nondecreasing in petrol, nonincreasing in LPG. The nonrenewal set at expiry and the voluntary abandonment set are convex in those levels. These conclusions do not imply that the installation region is convex or even that its section at fixed LPG has a single threshold.
+\end{proposition}
+\begin{proof}
+Couple different starting price levels with the same future multiplicative price increments and discount factor. The gross positive-part saving is convex and has the claimed monotonicities. Positive conditional expectation, subtraction of deterministic costs and maxima preserve them. Backward induction gives the result. The abandonment set is a zero sublevel set of the nonnegative active value; nonrenewal is the sublevel set of the fresh active value at the deterministic replacement cost. By contrast, the installation gap is a difference of two monotone convex functions. The following example establishes the last statement.\end{proof}
+
+Consider three annual periods, $L=2$, $K=0.3$, $K^R=4$, zero maintenance, zero rate, and deterministic gross flows $(p2^t-2^{1.5t}+0.1)^+$, with $p$ the initial real petrol level. Let $C_i$ be the integral over period $i$. Immediate installation is worth $C_0+C_1+(C_2-4)^+-0.3$ and waiting is worth $\max(0,C_1+C_2-0.3,C_2-0.3)$. For $p=0.5,1.5,3,6$, their differences are respectively approximately $-0.300,0.242,-0.674,2.998$. The strict signs are also obtained from the elementary integrals. Hence the strict installation section has at least two components. Uniform continuity of expected payoffs across all strategies under small diffusion perturbations (by the Lipschitz bound on the positive part and the common moment envelope) preserves the signs for sufficiently small strictly positive diffusions. This is a counterexample for the model family, not a claim about the topology of the fitted region or the entire four-dimensional set.
+
+\begin{proposition}[Loss of expiry flexibility]
+For calendars allowing abandonment at every step, define $I_n=C_n+\mathcal P_n I_{n+1}$, the forced active value with no expiry cost, and $R_n^u=A_n-J_n^u$. Then $R_n^u\ge0$, with
+\[R_n^u=\min(A_n,\mathcal P_n R_{n+1}^u),\quad n<u<N,\qquad R_u^u=\min(A_u,K^R(t_u)+R_u^{u+\ell}).\]
+The loss is bounded above by the conditional present value of all scheduled renewal costs before $T$. Likewise $0\le A_n-I_n\le\E[\int_{t_n}^T D_{t_n,s}(-g_s)^+ds\mid\mathsf X_n]$.
+\end{proposition}
+\begin{proof} Compare admissible strategies, and use $x^+-y^+=\min(x^+,x-y)$ for $x\ge y$ in the recursive equations. The renewal-cost bound follows by induction and the tower property. The gain from abandoning cannot exceed all negative cash flows skipped by the policy.\end{proof}
+
+\subsection{Exact-model decision-calendar approximation}
+\begin{theorem}
+Let $\delta$ be the mesh of a uniform decision calendar aligning $L,T$. Assume continuous $g,D,K,K^R$ and the integrable supremum bounds above. With $F^*$ the supremum over continuous-time stopping policies and $F^*_{\delta}$ its calendar-restricted counterpart under the same exact process and continuous flow integration,
+\[0\le F^*-F^*_{\delta}\le \E\left[2\delta\sup_{t\le T}|D_{0,t}g_t|+\omega(DK,\delta)+q\,\omega(DK^R,\delta)\right],\]
+where $q=\lfloor T/L\rfloor$ and $\omega$ is the uniform modulus on $[0,T]$. In particular the error tends to zero as $\delta\downarrow0$ on aligned calendars.
+\end{theorem}
+\begin{proof}
+Round installation and final cessation times up to their next calendar dates. Skip installation if these coincide. Each renewal of the rounded policy corresponds to an original paid renewal, delayed by at most $\delta$; alignment of $L$ ensures this correspondence. The rounded decisions use only the original policy history up to each date and are adapted. No additional cost is introduced and the symmetric difference of active intervals has length at most $2\delta$. The displayed inequality follows pathwise for any policy, then by taking expectations and suprema. Continuity and dominated convergence control the moduli.\end{proof}
+The theorem concerns exact-model decision opportunities with access to the full past at the dates. It is not a theorem about convergence of the discretized four-state hybrid stopping solver. That requires an additional stability and conditional transition convergence argument (Section~\ref{sec:numerics}).
+
+\section{Positive hybrid approximation}\label{sec:numerics}
+We combine exact CIR marginal transition probabilities with a nonuniform variance grid, $v_j=v_{\max}(j/K_V)^4$, mean-preserving stochastic projection in interior intervals, and explicit truncation diagnostics. A projection at the upper numerical cap is not a physical constraint. The positive endpoint weights are grouped with a quadrature for $I=\int_t^{t+h}V_s ds$. For a row with weights $U_j$, endpoint mean $\bar v$, target $M=\E I$, $S=\E I^2$ and $C=\operatorname{Cov}(I,V_{t+h})$, the following elementary criterion is useful.
+\begin{proposition}[Nonnegative moment feasibility]
+For $M>0$, a nonnegative $I$ coupled with the prescribed finite endpoint distribution exists with the three target moments if and only if there are $m_j\ge0$ such that
+\[\sum U_jm_j=M,\quad\sum U_j(v_j-\bar v)m_j=C,\quad\sum U_jm_j^2\le S.\]
+\end{proposition}
+\begin{proof}
+Necessity follows by taking $m_j=\E[I\mid V'=v_j]$ and applying conditional Jensen. For sufficiency, write $B_0=\sum U_jm_j^2>0$. Choose a nonnegative independent two-point multiplier $R$ equal to $S/B_0$ with probability $B_0/S$ and zero otherwise. Then $I=m_{V'}R$ has the required mean, second moment and mixed covariance. If $M=0$, nonnegativity forces $I=0$ almost surely, so feasibility requires $S=C=0$.\end{proof}
+The minimal quadratic norm is attained by a positive-part affine conditional mean, obtained from the two linear constraints. The implemented Three-bridge scheme allocates residual second moment while preserving the bridge-dependent conditional shape, then uses positive grouping on an integrated-variance grid with a row moment correction where feasible. This construction is not an exact conditional CIR bridge sampler. Feasibility, grouping errors and tail diagnostics are reported separately; not all coarse endpoint projections make all target moments attainable. The conditional two-dimensional log-price PDE has the covariance displayed above; a positive continuous-time Markov chain stencil with axial and diagonal transitions approximates its semigroup. Its exponential first moments are fitted before spatial clipping; shared zero-padded FFT convolutions accelerate the same positive operator. The rate tree independently matches conditional OU moments and fits the initial curve by deterministic discount shifts. We use a product discounted kernel and trapezoidal sources, and impose an explicit finite price domain by clipping. The finite arithmetic implementation is verified against forward/adjoint calculations, independent transform tests and nonlinear expected cash-flow references. These checks do not certify total stopping error.
+
+For clarity, a sufficient fixed-calendar convergence criterion is as follows. Suppose the discounted block kernels and sources converge locally uniformly to their exact counterparts for continuous functions of the appropriate growth, with uniform tail control sufficient to pass locally uniform convergence of the successive value functions through those kernels. More precisely, require bounded total masses on compact initial states and uniformly negligible integrals outside increasing compacts of a common continuous growth envelope for the successor values. Then induction over the finite number of decision/expiry dates, using the Lipschitz continuity of the maximum in its arguments, gives locally uniform convergence of all the value functions and action gaps on that fixed calendar. Strictly separated actions are eventually correctly classified on compact sets with a uniform positive gap. This conditional criterion identifies what remains to be demonstrated for exhausting grids of the implemented energy kernel. Weak state convergence alone is insufficient. We neither assert an unconditional global convergence theorem nor identify a uniform order from the pilot meshes.
+
+\subsection{A localization route to convergence}
+For a finite gross-flow cap $H_*>0$, replace $g$ by $g_{H_*}=\min(S^+,H_*)-M_t$, where $M_t$ is incremental maintenance. Denote the exact optimal capped value by $F_{H_*}$. For any fixed calendar, or the continuous-time problem,
+\[
+0\le F-F_{H_*}\le \E\int_0^T D_{0,s}(S_s^+-H_*)^+\,ds.
+\]
+The bound is uniform over admissible strategies because the active indicator is at most one. Under the established exact moment envelope it tends to zero by dominated convergence. This gives a route to a sequential numerical limit without presupposing exponential moment stability of uncapped numerical energy prices.
+
+Specifically, assume that, from every convergent sequence of starting nodes in a compact state set, the numerical state and discount paths on each fixed decision block converge weakly to their continuous exact paths. Assume uniform integrability of the maximum discount on those blocks, and uniform exponential moments of the rate factor and of the cumulative discount sufficient to control their products. For the independent compact OU tree such moment estimates follow from bounded centred innovations with conditional variance $O(h)$; the energy path convergence and compact containment must still be established for the chosen mesh sequence. For fixed $H_*$ and calendar, all capped value functions have a common bound of the form $C(H_*)e^{C|Z|}$, since flow and deterministic costs are bounded and the expected conditional discount admits this envelope. For convergent starting nodes, split successor expectations into compact-state and complementary events. On the compact the induction hypothesis gives locally uniform convergence, while the complement vanishes by compact containment and uniform integrability of the discount times the rate envelope. The limiting capped source converges by joint path convergence, bounded continuous payoff and the discount moment bound. Backward induction and continuity of maximum now yield convergence of the capped fixed-calendar values. Taking the numerical limit first, then $H_*\to\infty$, then the exact aligned calendar limit yields the continuous value. This is a conditional sequential-limit result for a modified capped scheme, not a proof of an uncapped joint-mesh limit or an error estimate for the production solver.
+
+\section{Independent validation by information relaxation}
+Let a fixed Markov grid policy act on independent simulated trajectories of the four-state model. The CIR endpoints in the simulator have exact noncentral chi-square transitions, while integrated variance is approximated by trapezoidal substepping; log-price transitions are conditionally Gaussian and the rate endpoint and integral are simulated jointly. Cash flows use trapezoidal observations on a finer time mesh than the decision calendar. Thus the validation targets a specified approximate simulation law, not the exact diffusion.
+
+For an action at $t_n$ with local discounted reward $R_n$ and successor mode $j$, let $\widetilde W_{n+1}^j$ be the interpolated numerical value. Set
+\[\Delta_n^j=R_n+D_{t_n,t_{n+1}}\widetilde W_{n+1}^j-\E[R_n+D_{t_n,t_{n+1}}\widetilde W_{n+1}^j\mid\mathcal F_{t_n}],\]
+where the conditional expectation is estimated from fresh independent conditional simulations. Include the same deterministic local action cost in the primal and relaxed rewards (it cancels in $\Delta$). Summing discounted penalties has zero expectation for adapted policies, with unbiased inner estimates and appropriate conditional independence. Maximizing the penalized pathwise reward over all feasible mode sequences yields an upper bound in expectation, whereas simulating the fixed policy, optionally with its centered penalty as control variate, yields a lower bound. No policy is trained on the outer evaluation paths. Finite inner sample size generally increases the upper estimate through maximization; the bounds are on expectations, not pathwise bounds for the unknown value.
+
+The initial action should not be granted artificial foresight. Let $B,W$ be the optimal values conditional on buy or wait at time zero. If $L_B,U_B,L_W,U_W$ are their separate primal and dual estimators, then
+\[\E[L_B-U_W]\le B-W\le\E[U_B-L_W],\qquad \max(\E U_B,\E U_W)\le\E[\max(U_B,U_W)].\]
+The first inequality diagnoses decisions directly and the second avoids maximizing over the unknown future at the initial date. An analogous forced-continuation estimator validates abandonment, and at technical expiry the continuation minus the positive renewal cost validates renewal. We report asymptotic sampling intervals for the separate estimates, not joint confidence regions over all states and not intervals for the exact continuous model. Pathwise enumeration of stopping/renewal dates independently checks the relaxed recursion for $T\le2L$.
+
+\section{Italian case study: preliminary evidence}
+\subsection{Data and observation model}
+The raw MASE files \cite{mase} contain both gross and net retail prices, excises and VAT. The private research archive includes the original weekly all-data and net-of-tax files and monthly all-data file. The matched cleaned panel comprises 1,107 weekly observations (January 2005--7 December 2026) and 354 monthly observations (June 1997--November 2026). The weekly net series was checked against the separate net file. The data-audit replication recovered the twelve cleaned accounting columns to within $4.5\times10^{-16}$ EUR/litre or their corresponding numerical units. The recent selection exercises exclude pre-2000 observations and use Italian all-items HICP \cite{hicp}, with the available deflator ending in October 2026. A calendar-day-weighted adjustment of excises in 2026 is used in the recent baseline, not a reconstruction of actual transaction weights. Missing adjacent weeks are skipped rather than interpolated.
+
+For week length $h=7/365.25$, form differences of log deflated net price averages over two adjacent weeks. Use disjoint pairs within each of two offset phases; the phases overlap and are not independent samples. Under the approximation of a log arithmetic mean by a mean log price, the difference equals $\int_0^{2h} w(s)\,dX_s$ (and analogously for $Y$), with $w(s)=s/h$ for $0\le s\le h$ and $w(s)=(2h-s)/h$ for $h<s\le2h$. Thus $\int w^2=2h/3$; treating the observation as an instantaneous weekly increment would misrepresent its variance. Exact marginal CIR bin transition probabilities are computed from representative stationary gamma quantiles. The approximate likelihood integrates Gaussian price increments along a piecewise-linear variance bridge through the endpoints and midpoint. For leverage alternatives it additionally uses a Gaussian-rank coupling between the Brownian and CIR increments. The filter propagates across elapsed pair gaps. This is a surrogate likelihood for the actual arithmetic-average observation law, not exact continuous-time maximum likelihood. The stationary variance mean is normalized to one, and log drifts are set to zero for the selection comparisons.
+
+\subsection{Selection of the energy law}
+Earlier archived Gaussian comparisons examined cointegration, slow mean reversion, deterministic trends and correlated log random walks. Their conclusions depend on the fitting window: a zero-log-drift random walk had the lowest approximate BIC in seven of nine fixed-length monthly comparisons and five of six weekly start-date comparisons; a no-change prediction was competitive for retail fuel margins. This is not a proof of unit roots or evidence for a unique long-run law. The subsequent paired-observation comparisons included constant volatility, common and separate stochastic variances, jump alternatives, and Brownian leverage. Over the full weekly sample the directional Bates alternative was preferred to common SV in the early screen, whereas over the recent 2023--October 2026 window common SV was more competitive. Neither result identifies a permanent regime. Model selection and drift sensitivity are separate from the decision solver.
+
+Table~\ref{tab:bic24} compares the selected asymmetric model P (constant idiosyncratic petrol diffusion in addition to the common variance) against more restrictive or more general correlations, using the same approximate likelihood with 24 variance representatives and 99 paired differences per phase. SV denotes the common stochastic variance without the constant petrol component. PL allows two common leverage coefficients, IL allows the specific petrol Brownian to correlate with the CIR Brownian, AllL allows all three leverage coefficients, and Full allows all six Brownian correlations. This last specification also allows nonzero correlations between the idiosyncratic petrol driver and common price drivers. The P model has the lowest BIC within these comparisons, not within every possible energy law. Some estimates of the general alternatives are on numerical bounds. The BIC comparisons are descriptive, not rigorous Bayes factors under an exact observation likelihood.
+\begin{table}[ht]\centering\caption{Archived recent-window energy-model comparison; $\Delta$BIC relative to P within each phase, fitting resolution $K=24$.}\label{tab:bic24}
+\begin{tabular}{lrrr}\toprule
+Model&Parameters&Phase 0&Phase 1\\\midrule
+SV&5&12.03&7.77\\
+P&6&0&0\\
+PL&8&6.23&6.96\\
+IL&7&3.81&3.69\\
+AllL&9&10.76&11.46\\
+Full&11&15.33&19.75\\\bottomrule
+\end{tabular}\end{table}
+
+Frozen-parameter retrospective prediction also favours P over SV in four matched comparisons. Training on 2015--21 and predicting 2022--26 gives mean negative log-score improvements (SV minus P) of .01327 and .02299; training on 2020--22 and predicting 2023--26 gives .12293 and .06579. Only the .12293 improvement has a nominal paired block-bootstrap interval excluding zero, [.03919,.20821]. PL slightly outperforms P for one training window and phase. There is no independent holdout; the windows were inspected during development. A particle-based likelihood check at fixed fitted coefficients supports P in the completed comparisons, but is not a new maximization or independent data validation.
+
+The selected annual coefficients, obtained by reversing the observation normalizations, are
+\begin{center}\begin{tabular}{lrrrrrr}\toprule
+Phase&$a$&$b$&$c$&$\rho$&$\kappa$&$\xi$\\\midrule
+0&.17284&.09903&.12371&.16451&6.5591&6.4990\\
+1&.15011&.12375&.12657&.19768&8.4807&7.0255\\\bottomrule\end{tabular}\end{center}
+Both fits violate the strict Feller positivity condition: the stationary gamma shape $2\kappa/\xi^2$ is .31059 and .34365. The numerical method must therefore handle an attainable zero. These are scenario calibrations with $\mu_X=\mu_Y=0$, not zero expected growth of price levels. The fitting resolution is distinct from the numerical valuation mesh.
+
+The observed LPG excess kurtosis is 27.68 and 42.82 in the two phases, compared with central 95\% plug-in simulation ranges [1.40,17.35] and [1.31,15.70]. These diagnostics reuse fitted data and are not formal significance tests. Excluding 2026 gives observations within the simulated ranges, but we retain 2026. A separate, already fitted $K=12$ comparison of SV/P and their LPG-specific centred compound-Poisson jump variants SVJ/PJ gives the following adverse evidence against a definitive diffusion-only selection.
+\begin{table}[ht]\centering\caption{Archived matched jump-model comparison ($K=12$), relative BIC within each phase; not comparable directly to Table~\ref{tab:bic24}.}\label{tab:bic12}
+\begin{tabular}{lrr}\toprule Model&Phase 0&Phase 1\\\midrule
+SV&11.25&8.16\\ P&0&0\\ SVJ&9.26&-3.11\\ PJ&6.10&-0.18\\\bottomrule\end{tabular}\end{table}
+The phase-1 SVJ fit has jump intensity .997 per year and mark standard deviation .0970; PJ has 1.001 and .09585 respectively. Phase-0 PJ reaches the intensity bound with small marks. The diffusion-only P law is a tractable reference, not a uniformly preferred fit. Matched valuation sensitivities based on these archived estimates are reported below.
+
+\subsection{Discounting and valuation state}
+The private OIS input snapshot is dated 4 December 2026. The archived bootstrap uses 21 quotes, zero-start swaps, annual coupons with approximate ACT/360 accrual, log-linear discount interpolation between quote maturities, and no payment or settlement lag. It reprices the stipulated simplified par equations, not the vendor's exact convention. The solver interpolates the log-discount curve using PCHIP and fits the tree discount shifts to it. The preliminary one-factor rate estimate uses a scalar OU process observed through Hull--White loadings and diagonal Gaussian yield measurement errors. The common-speed Kalman estimates are $\kappa_r=0.01567625$ and $\sigma_r=0.00761003$; the numerical inputs are the rounded values .01568 and .00761. The rate fit is a historical pseudo-likelihood, not a swaption calibration or an identification of the rate risk premium. Earlier archived PCA/OU alternatives and separate physical/pricing-speed fits provide potential sensitivity inputs without new estimation. The preliminary historical correlations of petrol and projected rate increments are nonzero (around .16--.17 under the fixed-fiscal proxy); these are not structural Brownian correlations for P, and independence of the energy and rate blocks is a modelling restriction rather than an empirical finding.
+
+The reference energy state remains the October 2026 monthly net price proxy, .98211 and .49563 EUR/litre, rebased to the valuation index. With fixed nominal excises .67290 and .14727, and VAT .22, the gross prices are 2.01911 and .78434 EUR/litre. The curve snapshot and monthly energy proxy are not contemporaneous observations; no simultaneous spot-price claim is made. The later weekly and monthly nominal prices are already archived; a release-date-consistent valuation-state sensitivity is required before submission. The data-use rights for the Bloomberg workbook and derived rate outputs must be verified before public release. The main economic cost index and industrial price index use $\pi=.02$; neither the tax regime nor the inflation assumption is a forecast.
+
+\subsection{Economic parameters}
+We compare remaining lives of ten and twenty years, with a deterministic vehicle end-age of twenty years motivated by deregistration statistics \cite{aci} and Western-European lifespan evidence \cite{held}. This is not a physical upper bound. The tank-replacement period is ten years, not the life of every conversion component. The scenarios reflect Italian advertised workshop costs, which are neither a representative transaction sample nor uniform in scope. Incremental maintenance includes an allowance for periodic and corrective work; no incidence model is fitted. The 7,500 km scenario is motivated by Istat's 2023 petrol-car mileage average (7,662 km) \cite{istat}; the greater average of LPG cars is not interpreted causally. The consumption pair is a converted-car scenario rather than an observed matched sample, consistent in order of magnitude with manufacturer guidance \cite{landi}.
+\begin{center}\begin{tabular}{lrrr}\toprule
+Parameter&Favourable&Central&Adverse\\\midrule
+Installation (EUR)&1400&1800&2400\\
+Tank replacement (EUR)&500&700&900\\
+Fixed maintenance (EUR/year)&25&50&100\\
+Variable maintenance (EUR/km)&.005&.010&.015\\\bottomrule\end{tabular}\end{center}
+In all three, $c_P=7$, $c_G=8.5$, $f=.05$ and costs are indexed at 2\% continuously. Further source details, dated offers and their inclusions are recorded in the empirical appendix source register; the coefficients are scenario assumptions. The cost of formal decommissioning is not calibrated; an exit-cost sensitivity exists separately. No subsidy is included.
+
+\subsection{Benchmarks and preliminary values}
+The independent same-date nonlinear cash-flow reference uses the affine integrated-variance transform and conditional Gaussian quadrature, followed by time quadrature. Historical 1-, 6- and 18-year diagnostics are retained. The 10- and 20-year forced-flow checks meet the previously specified long-horizon tolerance on the tested grids (1\% and EUR 3 for the negative spread component); the transform gate is more demanding. A common-grid twenty-year test in phase 0, $V_0=1$, with 193 variance nodes and 161 by 161 price points met the separate transform and forced-flow criteria, but the four-state stopping computations in this draft do not use that grid. The reference itself is not interval-certified. Accordingly the stopping tables are pilot results, not production convergence claims.
+
+At the reference prices, 7,500 km/year, and phase 0, a deterministic feasible strategy of immediate installation, operation to terminal time and one scheduled renewal if necessary has estimated expected NPV of EUR 2,287.91 (10 years) and EUR 5,930.00 (20 years). The corresponding mileage break-even values are approximately 3,740 and 2,693 km/year. Those are not optimal investment thresholds: waiting can still dominate positive immediate NPV. A 15,000 km/year scenario has estimated immediate-strategy NPV of EUR 6,851.82 and 15,183.01 respectively.
+
+\begin{table}[ht]\centering\caption{Pilot values, annual decisions and propagation, 7,500 km/year, phase 0. Simulation: 800 outer paths, 64 inner draws; independent integrated-variance and cash-flow approximation (four observations/year, 16 substeps per observation). The interval concerns the simulated law.}\label{tab:pd}
+\begin{tabular}{rrrrrr}\toprule
+$T$&price nodes/axis&hybrid&primal&dual&separated interval\\\midrule
+10&33&2308.36&2320.95&2321.35&[2296.31,2345.98]\\
+20&25&6067.08&6161.21&6165.29&[6064.85,6261.57]\\\bottomrule\end{tabular}
+\end{table}
+The narrow pointwise primal--dual gaps in Table~\ref{tab:pd} do not include sampling error or numerical model bias; the second row in particular shows the need to control simulation uncertainty and mesh error independently. The decision-gap intervals [365.33,373.20] and [345.96,364.99] EUR favour immediate installation in the approximate simulation law. At 4,500 km/year and ten years, the interval in the earlier pilot was [-5.02,20.06] EUR, so the decision is unresolved.
+
+Holding the semiannual stochastic propagation fixed while allowing annual versus semiannual decisions changes the ten-year hybrid value from 2308.84 to 2310.32 EUR (25 price points per axis), but the initial buy-minus-wait gap from 364.41 to 187.13 EUR. At twenty years the corresponding pilot values are 6064.60 and 6066.88 EUR, with gaps 346.37 and 174.43 EUR (13 points per axis). Because waiting for the next decision is shorter, a change in the initial action gap is not by itself a convergence error. The small value change cannot establish calendar convergence.
+
+\begin{table}[ht]\centering\caption{Conditional year-10 tests, phase 0, $V=0.592593$, $Z=0$, nominal LPG EUR 0.80/litre, 7,500 km/year, remaining life 10 years. Annual decisions, 25 price points per axis, 600 paths and 64 inner draws, eight cash-flow observations/year and 16 CIR substeps each. Intervals are asymptotic for each approximate-law decision.}\label{tab:renew}
+\begin{tabular}{rrrrl}\toprule
+Petrol&continuation interval&renewal interval&hybrid renewal gap&renewal decision\\\midrule
+1.150&[-14.48,-4.79]&[-869.46,-859.78]&-825.01&retire\\
+1.180&[32.03,45.19]&[-822.95,-809.79]&-800.72&retire\\
+1.400&[729.78,750.26]&[-125.21,-104.72]&-100.52&retire\\
+1.425&[819.86,843.65]&[-35.13,-11.33]&1.28&retire\\
+1.450&[937.69,961.30]&[82.70,106.32]&98.95&renew\\
+1.500&[1147.38,1175.20]&[292.40,320.22]&310.05&renew\\\bottomrule\end{tabular}
+\end{table}
+At EUR 1.425/litre in Table~\ref{tab:renew}, the grid and the independent approximate-law decision disagree. At low petrol prices the same simulation can identify the difference between voluntary cessation and continuation. For instance, continuation has a negative value at EUR 1.15 and a positive value at EUR 1.18 under the stated conditions. This illustrates why a value-only numerical assessment is insufficient. The comparisons are conditional at a specified variance/rate state, not unconditional renewal probabilities.
+
+\subsection{Previously computed cost and boundary sensitivities}
+Table~\ref{tab:maint} uses the archived annual-calendar, 25-point price grid with phase 0 and 7,500 km/year. Holding installation and replacement costs fixed at EUR 1,800 and 700, increasing maintenance has a material effect. A change from constant EUR 100/year to EUR 50 plus .01 per kilometre shifts the estimated petrol-price installation boundary at LPG EUR .80/litre from 1.665 to 1.724 (ten years) and from 1.624 to 1.696 (twenty years). These are pilot boundary estimates from the same spatial mesh, not exact frontiers. The analogous phase-1 boundaries under the new model are 1.725 and 1.697. The previously calculated deterministic age-profile sensitivity (Istat cross-sectional mileage by vehicle age, not individual trajectories) gives twenty-year grid value EUR 7,355.89 versus EUR 6,067.08 at constant 7,500 km; independent variable-mileage validation remains outstanding.
+\begin{table}[ht]\centering\caption{Maintenance-only sensitivity with installation and renewal costs fixed; prior session 53 pilot grid.}\label{tab:maint}
+\begin{tabular}{lrrr}\toprule Maintenance & Initial EUR/year & $T=10$ & $T=20$\\\midrule
+Favourable & 62.50 & 2889.92 & 7087.76\\
+Central & 125.00 & 2309.00 & 6067.08\\
+Adverse & 212.50 & 1515.21 & 4708.97\\\bottomrule\end{tabular}\end{table}
+
+\subsection{Matched valuation sensitivity using archived fits}
+To separate the addition of a jump mechanism from a recalibration of its diffusion component, we use the already estimated four phase-1 $K=12$ parameter vectors from Table~\ref{tab:bic12}. We do not optimize the likelihood again. All valuations use the same annual decision and propagation dates, 25 by 25 price points over log half-width 2.4, 12 variance intervals, 24 integrated-variance groups, the same initial variance one, October price proxy, rate curve and central cost scenario. Jump transitions use the positive symmetric rule. Table~\ref{tab:matched} reports the new pilot computations, including P at the same fitting resolution, not the K24 reference. Thus differences reflect changes in the fitted law, including changes in the volatility coefficients. They do not isolate a causal jump effect or establish convergence of the alternative models.
+\begin{table}[ht]\centering\caption{Phase-1 matched K12 calibration sensitivity: hybrid value and immediate-minus-wait action gap in EUR.}\label{tab:matched}
+\begin{tabular}{lrrrr}\toprule & \multicolumn{2}{c}{10 years}&\multicolumn{2}{c}{20 years}\\\cmidrule(lr){2-3}\cmidrule(lr){4-5} Model&Value&Gap&Value&Gap\\\midrule
+SV & 2860.96 & 348.50 & 8124.77 & 332.47\\
+P & 2326.15 & 360.14 & 6169.84 & 345.25\\
+SVJ & 2205.33 & 367.10 & 5666.68 & 353.51\\
+PJ & 2174.15 & 368.23 & 5540.52 & 354.80\\
+\bottomrule\end{tabular}\end{table}
+All four grid policies select immediate installation at the reference state. However, the alternative fitted laws produce substantially different valuations, especially at twenty years. The comparison is a pilot sensitivity with no independent simulation bounds for these particular refitted alternatives, no common production-grid check and no new K24 jump calibration. It supplements rather than replaces the separate fixed-coefficient stress test.
+
+\section{Limitations and work remaining before submission}
+The long-horizon value depends materially on log drift, taxes, household discounting and assumed remaining vehicle life. The diffusion model cannot adequately explain all LPG extremes. For phase 1 we tested the alternative constant log drifts $\mu_X=-(a^2+b^2)/2$, $\mu_Y=-c^2/2$ (zero instantaneous level drift only at $V=1$) and independent centred normal LPG log jumps, intensity one per year and mark standard deviation .096. These are exploratory stress tests with the original diffusion parameters, not refitted models. On the same annual 25-point price grid, baseline values at ten and twenty years are 2270.58 and 5926.21 EUR, compared with 1851.00 and 4325.86 EUR under the alternative drift and 2219.66 and 5805.45 EUR with jumps. Separate approximate-law validation intervals for the twenty-year values are [4262.65,4384.23] and [5751.52,6048.81] EUR respectively; the initial buy action is favoured in both cases. The original positive level-interpolation jump stencil inflated the annual log second moment by 45.5\% at log mesh .2. A symmetric squared-magnitude projection with exponential-moment correction reduces this to an error of 0.20\%, before spatial clipping; neither stencil is an exact jump distribution. The price and rate calibration dates differ; maintenance coefficients and other costs are scenario assumptions. Latent-state observation, costless cessation, instantaneous fuel choice, and fixed lifetime are deliberate simplifications. A publication version must either substantiate or stress-test these assumptions and identify their effects. In particular, the convergence and accuracy claims must be limited to what is established: the fixed-calendar Bellman problem, structural propositions, exact-model calendar limit, local kernel tests and approximate-law independent bounds. Full stopping-grid convergence, the numerical simulation bias, public reproducibility of the discount input, and independent validation and finer estimation-resolution checks for the matched jump alternatives remain outstanding. We do not present these pilot numerical results as household recommendations or forecasts.
+
+\section{Conclusions}
+Finite vehicle life and endogenous technical expiry distinguish the conversion decision from an ordinary fuel-spread option. The expiry-cohort recursion is exact for a fixed decision calendar and the independent bounds can assess action gaps in addition to values. The preliminary Italian case illustrates that an investment with positive expected NPV may still optimally be deferred and that the renewal decision can be more sensitive than the overall value to approximation error. A production numerical study is required before quantitative frontiers are presented as stable.
+
+\section*{Reproducibility and data availability (internal draft)}
+The private cumulative archive preserves raw MASE files, cleaned price panels, archived estimation and numerical code, parameters, logs and previous versions of the theoretical development. In the current archive, the data preparation and earlier rate calibration are in sessions 13--15 and 17--21, the selected model and alternative fits in session 26, the independent benchmark and hybrid validation in sessions 27--46, and the current economic inputs and stopping results in sessions 50--55. The submission package must expose a legally redistributable subset, record the exact input/parameter versions, and provide executable commands for the published tables. The current archive is not intended for public redistribution, because it contains privately licensed market data. The internal evidence register identifies individual sources and distinguishes historical exploratory from current reference runs.
+
+\begin{thebibliography}{99}
+\bibitem{reindorp} Reindorp, M., Fu, M. C. (2011). Capital renewal as a real option. \emph{European Journal of Operational Research}, 214(1), 109--117. \url{https://doi.org/10.1016/j.ejor.2011.03.042}.
+\bibitem{decamps} D\'ecamps, J.-P., Mariotti, T., Villeneuve, S. (2006). Irreversible investment in alternative projects. \emph{Economic Theory}, 28(2), 425--448. \url{https://doi.org/10.1007/s00199-005-0629-2}.
+\bibitem{gryglewicz} Gryglewicz et al. (2008). Finite project life and uncertainty effects on investment. \emph{Journal of Economic Dynamics and Control}. \url{https://doi.org/10.1016/j.jedc.2007.10.003}. Bibliographic details to be checked against the original before submission.
+\bibitem{mase} Ministero dell'Ambiente e della Sicurezza Energetica. Prezzi dei carburanti, open data. \url{https://sisen.mase.gov.it/dgsaie/open-data}.
+\bibitem{hicp} Eurostat, via FRED. Harmonized Index of Consumer Prices: All Items for Italy, CP0000ITM086NEST. \url{https://fred.stlouisfed.org/data/CP0000ITM086NEST}. Archived transcription through October 2026.
+
+\bibitem{bastian} Bastian-Pinto, C., Brand\~ao, L., Alves, M. L. (2010). Valuing the switching flexibility of the ethanol-gas flex fuel car. \emph{Annals of Operations Research}, 176, 333--348. \url{https://doi.org/10.1007/s10479-009-0514-7}.
+\bibitem{kruger} Kr\"uger, N. A., Haglund, A. (2013). Consumer value of fuel choice flexibility -- a case study of the flex-fuel car in Sweden. \emph{European Transport Research Review}, 5, 207--215. \url{https://doi.org/10.1007/s12544-013-0104-2}.
+\bibitem{widodo} Widodo, E. M., Rosyidi, M. I., Purnomo, T. A., Setiyo, M. (2019). Converting vehicle to LPG/Vigas: A simple calculator to assess project feasibility. \emph{Automotive Experiences}, 2(2). \url{https://doi.org/10.31603/ae.v2i2.2744}.
+\bibitem{rosyidi} Rosyidi, M. I., Widodo, E. M., Purnomo, T. A., Setiyo, M., Karmiadji, D. W. (2020). Converting ToD vehicle from gasoline to LPG in Indonesia: Cost identification and investment analysis. \emph{International Journal of Technology}, 11(1), 100--110. \url{https://doi.org/10.14716/ijtech.v11i1.2161}.
+\bibitem{ansaripoor} Ansaripoor, A. H., Oliveira, F. S. (2018). Flexible lease contracts in the fleet replacement problem with alternative fuel vehicles: A real-options approach. \emph{European Journal of Operational Research}, 266(1), 316--327. \url{https://doi.org/10.1016/j.ejor.2017.09.010}.
+\bibitem{bcz1} Briani, M., Caramellino, L., Zanette, A. (2017). A hybrid approach for the implementation of the Heston model. \emph{IMA Journal of Management Mathematics}, 28(4), 467--500. \url{https://doi.org/10.1093/imaman/dpv032}.
+\bibitem{bcz2} Briani, M., Caramellino, L., Zanette, A. (2017). A hybrid tree/finite-difference approach for Heston-Hull-White type models. \emph{Journal of Computational Finance}, 21(3), 1--45. \url{https://doi.org/10.21314/JCF.2017.333}.
+\bibitem{ab} Andersen, L., Broadie, M. (2004). Primal-dual simulation algorithm for pricing multidimensional American options. \emph{Management Science}, 50(9), 1222--1234. \url{https://doi.org/10.1287/mnsc.1040.0258}.
+\bibitem{bss} Brown, D. B., Smith, J. E., Sun, P. (2010). Information relaxations and duality in stochastic dynamic programs. \emph{Operations Research}, 58(4), 785--801. \url{https://doi.org/10.1287/opre.1090.0796}.
+\bibitem{held} Held, M., Rosat, N., Georges, G., Pengg, H., Boulouchos, K. (2021). Lifespans of passenger cars in Europe: Empirical modelling of fleet turnover dynamics. \emph{European Transport Research Review}, 13, 9. \url{https://doi.org/10.1186/s12544-020-00464-0}.
+\bibitem{aci} ACI (2026). \emph{Annuario Statistico 2026}, Chapter I, p.~7. \url{https://aci.gov.it/app/uploads/2026/05/Capitolo-1-2026.pdf}.
+\bibitem{istat} Istat (2026). \emph{Le percorrenze dei veicoli stradali circolanti -- Anno 2023}. \href{https://www.istat.it/comunicato-stampa/le-percorrenze-dei-veicoli-stradali-circolanti-anno-2023/}{Istat release, 4 September 2026}.
+\bibitem{landi} Landi Renzo. \emph{Domande e risposte}. \url{https://landirenzo.com/it/domande-risposte} (accessed December 2026).
+\end{thebibliography}
+\end{document}

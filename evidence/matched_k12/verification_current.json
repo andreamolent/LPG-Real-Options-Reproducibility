@@ -1,0 +1,64 @@
+{
+  "verified_hashes": 76,
+  "parameter_rows": 8,
+  "maximum_annualization_error": 2.7755575615628914e-17,
+  "maximum_bic_arithmetic_error": 0.0,
+  "runs": 8,
+  "grid_points_checked": 5000,
+  "max_surface_gap_identity_error": 0,
+  "max_surface_value_identity_error": 0,
+  "max_central_metadata_error": 0,
+  "max_log_metadata_error": 0,
+  "all_16_rounded_cells_match": true,
+  "records": [
+    {
+      "model": "SV",
+      "T": 10,
+      "value": 2860.964122394038,
+      "gap": 348.4983443701176
+    },
+    {
+      "model": "SV",
+      "T": 20,
+      "value": 8124.769394306499,
+      "gap": 332.47466165636524
+    },
+    {
+      "model": "P",
+      "T": 10,
+      "value": 2326.1505731469942,
+      "gap": 360.1408919754724
+    },
+    {
+      "model": "P",
+      "T": 20,
+      "value": 6169.837099374656,
+      "gap": 345.2507795226056
+    },
+    {
+      "model": "SVJ",
+      "T": 10,
+      "value": 2205.3284243730923,
+      "gap": 367.09561351767707
+    },
+    {
+      "model": "SVJ",
+      "T": 20,
+      "value": 5666.684318492505,
+      "gap": 353.51248356455017
+    },
+    {
+      "model": "PJ",
+      "T": 10,
+      "value": 2174.1503585054843,
+      "gap": 368.2304163745214
+    },
+    {
+      "model": "PJ",
+      "T": 20,
+      "value": 5540.524979410841,
+      "gap": 354.804188087689
+    }
+  ],
+  "scope": "Archived output verification; no valuation or likelihood optimization rerun."
+}

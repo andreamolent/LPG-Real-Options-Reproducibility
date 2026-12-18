@@ -1,0 +1,239 @@
+{
+  "implementation": "independent annual-grid hybrid with bridge-shaped three-moment cubature; not archived production code",
+  "grid": {
+    "nx": 11,
+    "kv": 12,
+    "ki": 48,
+    "q": 1,
+    "dx": 0.72
+  },
+  "curve_sha256": "4b822266dc23aab5c26bab67660309ca4f464abe4241a71a072811d92d87b3c6",
+  "energy": {
+    "row_mass_error": 6.661338147750939e-16,
+    "negative_fft_roundoff": 5.292132782757667e-17,
+    "fft_exponential_moment_error": 5.346834086594754e-11,
+    "mean_error": 4.063115343748045e-16,
+    "second_error": 3.226076430425214e-16,
+    "cov_error": 5.551115123125783e-16,
+    "min_cov_fraction": 1.0,
+    "endpoint_mass_error": 5.551115123125783e-17,
+    "rows": [
+      {
+        "mean_error": 2.220446049250313e-16,
+        "second_error": 0.0,
+        "cov_error": 1.6653345369377348e-16,
+        "cov_fraction": 1.0,
+        "mass_error": 1.3877787807814457e-17
+      },
+      {
+        "mean_error": 0.0,
+        "second_error": 0.0,
+        "cov_error": 0.0,
+        "cov_fraction": 1.0,
+        "mass_error": 2.7755575615628914e-17
+      },
+      {
+        "mean_error": 1.309056915105686e-16,
+        "second_error": 1.6690218850599288e-16,
+        "cov_error": 5.551115123125783e-17,
+        "cov_fraction": 1.0,
+        "mass_error": 5.551115123125783e-17
+      },
+      {
+        "mean_error": 3.9028444813299894e-16,
+        "second_error": 0.0,
+        "cov_error": 1.6653345369377348e-16,
+        "cov_fraction": 1.0,
+        "mass_error": 2.7755575615628914e-17
+      },
+      {
+        "mean_error": 2.5338814281560723e-16,
+        "second_error": 0.0,
+        "cov_error": 1.1102230246251565e-16,
+        "cov_fraction": 1.0,
+        "mass_error": 2.7755575615628914e-17
+      },
+      {
+        "mean_error": 2.3672765481299005e-16,
+        "second_error": 2.814961425777707e-16,
+        "cov_error": 5.551115123125783e-17,
+        "cov_fraction": 1.0,
+        "mass_error": 2.7755575615628914e-17
+      },
+      {
+        "mean_error": 0.0,
+        "second_error": 1.1306104046763528e-16,
+        "cov_error": 0.0,
+        "cov_fraction": 1.0,
+        "mass_error": 2.7755575615628914e-17
+      },
+      {
+        "mean_error": 0.0,
+        "second_error": 3.226076430425214e-16,
+        "cov_error": 1.1102230246251565e-16,
+        "cov_fraction": 1.0,
+        "mass_error": 2.7755575615628914e-17
+      },
+      {
+        "mean_error": 1.3108441144407768e-16,
+        "second_error": 0.0,
+        "cov_error": 0.0,
+        "cov_fraction": 1.0,
+        "mass_error": 2.7755575615628914e-17
+      },
+      {
+        "mean_error": 1.938196874694552e-16,
+        "second_error": 1.2245090176966612e-16,
+        "cov_error": 2.220446049250313e-16,
+        "cov_fraction": 1.0,
+        "mass_error": 2.7755575615628914e-17
+      },
+      {
+        "mean_error": 0.0,
+        "second_error": 0.0,
+        "cov_error": 4.440892098500626e-16,
+        "cov_fraction": 1.0,
+        "mass_error": 2.7755575615628914e-17
+      },
+      {
+        "mean_error": 4.063115343748045e-16,
+        "second_error": 0.0,
+        "cov_error": 5.551115123125783e-16,
+        "cov_fraction": 1.0,
+        "mass_error": 2.7755575615628914e-17
+      },
+      {
+        "mean_error": 1.4784573430128593e-16,
+        "second_error": 0.0,
+        "cov_error": 5.551115123125783e-16,
+        "cov_fraction": 1.0,
+        "mass_error": 2.7755575615628914e-17
+      },
+      {
+        "mean_error": 2.178125645742056e-16,
+        "second_error": 0.0,
+        "cov_error": 2.220446049250313e-16,
+        "cov_fraction": 1.0,
+        "mass_error": 2.7755575615628914e-17
+      }
+    ]
+  },
+  "cases": [
+    {
+      "T": 10,
+      "renewal_cost": 700.0,
+      "value": 2322.6973515238333,
+      "immediate": 2322.6973515238333,
+      "wait": 1978.4679130115737,
+      "gap": 344.22943851225955,
+      "decision": "install",
+      "max_expiry_dominance_violation": 0.0,
+      "rate": {
+        "curve_error": 2.220446049250313e-16,
+        "mean_error": 2.7755575615628914e-17,
+        "variance_error": 1.0652286344670081e-17,
+        "mass_error": 1.1102230246251565e-16,
+        "rate_nodes": 69
+      },
+      "forward": 2322.6973515238287,
+      "forward_error": 4.547473508864641e-12,
+      "entry_cost_pv": 1800.0,
+      "renewal_cost_pv": 0.0,
+      "operating_pv": 4122.697351523829
+    },
+    {
+      "T": 10,
+      "renewal_cost": null,
+      "value": 2322.6973515238333,
+      "immediate": 2322.6973515238333,
+      "wait": 1978.4679130115737,
+      "gap": 344.22943851225955,
+      "decision": "install",
+      "max_expiry_dominance_violation": 0.0,
+      "rate": {
+        "curve_error": 2.220446049250313e-16,
+        "mean_error": 2.7755575615628914e-17,
+        "variance_error": 1.0652286344670081e-17,
+        "mass_error": 1.1102230246251565e-16,
+        "rate_nodes": 69
+      }
+    },
+    {
+      "T": 10,
+      "renewal_cost": 0.0,
+      "value": 2322.6973515238333,
+      "immediate": 2322.6973515238333,
+      "wait": 1978.4679130115737,
+      "gap": 344.22943851225955,
+      "decision": "install",
+      "max_expiry_dominance_violation": 0.0,
+      "rate": {
+        "curve_error": 2.220446049250313e-16,
+        "mean_error": 2.7755575615628914e-17,
+        "variance_error": 1.0652286344670081e-17,
+        "mass_error": 1.1102230246251565e-16,
+        "rate_nodes": 69
+      }
+    },
+    {
+      "T": 20,
+      "renewal_cost": 700.0,
+      "value": 6108.403815041794,
+      "immediate": 6108.403815041794,
+      "wait": 5796.592603924638,
+      "gap": 311.81121111715584,
+      "decision": "install",
+      "max_expiry_dominance_violation": 0.0,
+      "rate": {
+        "curve_error": 2.220446049250313e-16,
+        "mean_error": 2.7755575615628914e-17,
+        "variance_error": 1.0652286344670081e-17,
+        "mass_error": 1.1102230246251565e-16,
+        "rate_nodes": 69
+      },
+      "forward": 6108.403815041779,
+      "forward_error": 1.4551915228366852e-11,
+      "entry_cost_pv": 1800.0,
+      "renewal_cost_pv": 501.048897618507,
+      "operating_pv": 8409.452712660286
+    },
+    {
+      "T": 20,
+      "renewal_cost": null,
+      "value": 3125.0203053849855,
+      "immediate": 2322.6973515238333,
+      "wait": 3125.0203053849855,
+      "gap": -802.3229538611522,
+      "decision": "wait",
+      "max_expiry_dominance_violation": 0.0,
+      "rate": {
+        "curve_error": 2.220446049250313e-16,
+        "mean_error": 2.7755575615628914e-17,
+        "variance_error": 1.0652286344670081e-17,
+        "mass_error": 1.1102230246251565e-16,
+        "rate_nodes": 69
+      }
+    },
+    {
+      "T": 20,
+      "renewal_cost": 0.0,
+      "value": 6687.822420574947,
+      "immediate": 6687.822420574947,
+      "wait": 6332.84455960736,
+      "gap": 354.9778609675868,
+      "decision": "install",
+      "max_expiry_dominance_violation": 0.0,
+      "rate": {
+        "curve_error": 2.220446049250313e-16,
+        "mean_error": 2.7755575615628914e-17,
+        "variance_error": 1.0652286344670081e-17,
+        "mass_error": 1.1102230246251565e-16,
+        "rate_nodes": 69
+      }
+    }
+  ],
+  "seconds": 2.2264255509999202,
+  "python": "3.13.5",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0"
+}

@@ -1,0 +1,26 @@
+{
+  "source": "Retained manuscript Table 6, 7500 km/year; rounded production values, intermediate grid.",
+  "interpretation": "Descriptive comparison of different discretizations, not an exact-error estimate or production validation.",
+  "cases": [
+    {
+      "T": 10,
+      "demo_value": 2322.6973515238333,
+      "production_rounded_value": 2308.12,
+      "value_difference": 14.577351523833386,
+      "demo_margin": 344.22943851225955,
+      "production_rounded_margin": 367.62,
+      "margin_difference": -23.390561487740456,
+      "margin_relative_difference_percent": -6.362701019460437
+    },
+    {
+      "T": 20,
+      "demo_value": 6108.403815041794,
+      "production_rounded_value": 6101.11,
+      "value_difference": 7.293815041794005,
+      "demo_margin": 311.81121111715584,
+      "production_rounded_margin": 352.54,
+      "margin_difference": -40.728788882844185,
+      "margin_relative_difference_percent": -11.552955376083329
+    }
+  ]
+}

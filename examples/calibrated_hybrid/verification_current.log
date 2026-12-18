@@ -1,0 +1,9 @@
+Energy diagnostics: {'row_mass_error': 6.661338147750939e-16, 'negative_fft_roundoff': 5.292132782757667e-17, 'fft_exponential_moment_error': 5.346834086594754e-11, 'mean_error': 4.063115343748045e-16, 'second_error': 3.226076430425214e-16, 'cov_error': 5.551115123125783e-16, 'min_cov_fraction': 1.0, 'endpoint_mass_error': 5.551115123125783e-17}
+10 700.0 {'value': 2322.69735152, 'immediate': 2322.69735152, 'wait': 1978.46791301, 'gap': 344.22943851}
+10 None {'value': 2322.69735152, 'immediate': 2322.69735152, 'wait': 1978.46791301, 'gap': 344.22943851}
+10 0.0 {'value': 2322.69735152, 'immediate': 2322.69735152, 'wait': 1978.46791301, 'gap': 344.22943851}
+20 700.0 {'value': 6108.40381504, 'immediate': 6108.40381504, 'wait': 5796.59260392, 'gap': 311.81121112}
+20 None {'value': 3125.02030538, 'immediate': 2322.69735152, 'wait': 3125.02030538, 'gap': -802.32295386}
+20 0.0 {'value': 6687.82242057, 'immediate': 6687.82242057, 'wait': 6332.84455961, 'gap': 354.97786097}
+PASS: forward replay, curve fit, positivity, nested renewal choices; seconds 2.991010979999828
+PASS: reference comparison; largest EUR difference = 0.0

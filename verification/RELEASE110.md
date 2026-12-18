@@ -1,0 +1,11 @@
+# Release 1.1.0 editorial and evidence checks (18 December 2026)
+
+- Source: GPL_revisione_terminologica_verificata.zip. New reserved DOI: 10.5281/zenodo.25382188. Previous DOI 10.5281/zenodo.25231613 is preserved in historical provenance documents.
+- Article, supplement and unified preprint compiled with four pdfLaTeX passes; final logs have no unresolved citations/references, multiply defined labels or overfull boxes. Page counts: 32, 34, 66. Affected pages inspected visually. The preprint source package is distributed separately for arXiv.
+- Mathematical/table/proof block comparison against the terminology-verified sources: 59 blocks in the article and 51 in the supplement, all identical; unified preprint: 110 identical blocks. Four figures retained byte-for-byte. The exact two pre-release paper sources used for the Lean scope review are retained separately.
+- K=12 verification: 76 original hashes, eight runs, 5,000 nodes, all 16 rounded table entries. Recalibration and valuation were not rerun.
+- Reduced example regression: all checks passed, maximum EUR difference from reference 0.0 in the local environment (NumPy 2.3.5, SciPy 1.17.0). This is a fixed-grid regression and algebraic test, not a production or diffusion convergence test.
+- Lean: previously archived audits from commits a071a6e and 54a0f01, no new local compilation. Original proof sources and dependency manifest are not changed by this update. Independent author review/approval remains distinct from the kernel audit.
+- The update is an overlay for the user's existing Git repository at commit 0594ac8. The entire local repository was not available to the preparing environment. Final release checksums must be computed from the staged Git blobs on that repository and verified against the archive of the committed release.
+- No public deposit was updated by preparation of these files.
+- The staging script was tested on a synthetic repository with the archived Lean sources and Windows-style Git autocrlf enabled; all 13 Lean, two manuscript and 76 K12 hashes passed. In the mock archive, use `git -c core.autocrlf=false -c core.eol=lf archive` to preserve the staged byte checksums. The resulting archive passed all 156 mock tracked-file hashes. This is a script test, not verification of the full actual repository.

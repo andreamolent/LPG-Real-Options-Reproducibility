@@ -6,7 +6,7 @@ authors:
     given-names: Andrea
     affiliation: University of Udine
     orcid: "https://orcid.org/0000-0002-0887-826X"
-version: "1.0.0"
+version: "1.1.0"
 type: software
 repository-code: "https://github.com/andreamolent/LPG-Real-Options-Reproducibility"
-doi: "10.5281/zenodo.25231613"
+doi: "10.5281/zenodo.25382188"
