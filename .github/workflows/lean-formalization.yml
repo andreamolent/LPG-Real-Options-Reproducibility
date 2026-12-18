@@ -1,0 +1,51 @@
+name: Lean formalization
+on:
+  push:
+    paths:
+      - 'formalization/**'
+      - '.github/workflows/lean-formalization.yml'
+  pull_request:
+    paths:
+      - 'formalization/**'
+      - '.github/workflows/lean-formalization.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: formalization
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'false'
+          use-github-cache: 'false'
+      - name: Resolve pinned dependencies and retrieve compiled Mathlib
+        working-directory: formalization
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p checks/ci
+          {
+            if [ ! -f lake-manifest.json ]; then
+              MATHLIB_NO_CACHE_ON_UPDATE=1 lake update
+            fi
+            lake exe cache get
+          } 2>&1 | tee checks/ci/dependencies.log
+      - name: Build and check all theorem dependencies
+        run: bash formalization/checks/verify.sh
+      - name: Archive audit and resolved dependency manifest
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lean-audit
+          path: |
+            formalization/checks/ci/
+            formalization/lake-manifest.json
+          if-no-files-found: warn

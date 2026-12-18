@@ -1,0 +1,54 @@
+import GPL
+
+/-! Inspect transitive dependencies of every project theorem. -/
+
+#print axioms GPL.stopValue_mono
+#print axioms GPL.stopValue_loss_le
+#print axioms GPL.active_noExpiry
+#print axioms GPL.reachableExpiry_next
+#print axioms GPL.active_le_noExpiry
+#print axioms GPL.uninstalled_nonneg
+#print axioms GPL.stop_propagation_loss
+#print axioms GPL.loss_le_renewalBudget
+#print axioms GPL.no_second_preterminal_expiry
+#print axioms GPL.loss_at_cessation_date
+#print axioms GPL.loss_at_propagation_date
+#print axioms GPL.loss_at_renewal_date
+#print axioms GPL.convex_const
+#print axioms GPL.convex_max
+#print axioms GPL.convex_sub_const
+#print axioms GPL.convex_weighted_sum
+#print axioms GPL.grossSaving_convex
+#print axioms GPL.grossSaving_mono
+#print axioms GPL.convex_sublevel
+#print axioms GPL.envelope_nonneg
+#print axioms GPL.envelope_convex
+#print axioms GPL.envelope_compare
+#print axioms GPL.reward_cost_convex
+#print axioms GPL.reward_cost_mono
+#print axioms GPL.envelope_cost_convex
+#print axioms GPL.envelope_cost_mono
+#print axioms GPL.envelope_mileage_convex
+#print axioms GPL.affine_below_positive_part
+#print axioms GPL.mileage_envelope_mono
+#print axioms GPL.maintenance_exposure_bound
+#print axioms GPL.positive_part_loss
+#print axioms GPL.renewal_loss
+#print axioms GPL.propagate_mono
+#print axioms GPL.propagate_sub
+#print axioms GPL.pre_expiry_loss
+#print axioms GPL.entry_value_equivalence
+#print axioms GPL.entry_decision_equivalence
+#print axioms GPL.margin_error
+#print axioms GPL.strict_preference_preserved
+#print axioms GPL.bellman_max_error
+#print axioms GPL.weighted_jensen_square
+#print axioms GPL.moment_necessity
+#print axioms GPL.moment_sufficiency
+#print axioms GPL.moment_feasible_iff_two_point
+#print axioms GPL.weak_duality_finite
+#print axioms GPL.kernel_error
+#print axioms GPL.continuation_error
+#print axioms GPL.errorBudget_closed_form
+#print axioms GPL.iterate_error
+#print axioms GPL.finite_horizon_stability

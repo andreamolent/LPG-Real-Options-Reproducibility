@@ -1,0 +1,10 @@
+{
+  "cohort_alias": 14223,
+  "loss_order": 16821,
+  "renewal_budget": 16821,
+  "loss_recursion": 13203,
+  "free_nonnegative": 2358,
+  "moments": 300,
+  "finite_error": 300,
+  "cost_envelope": 300
+}

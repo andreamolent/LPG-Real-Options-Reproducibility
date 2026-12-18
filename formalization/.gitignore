@@ -1,0 +1,7 @@
+.lake/
+*.olean
+*.ilean
+checks/axioms.log
+__pycache__/
+
+/checks/ci/
