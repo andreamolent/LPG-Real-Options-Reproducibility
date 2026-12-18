@@ -1,0 +1,36 @@
+⚠ [6653/6660] Built GPL.Core
+warning: ././././GPL/Core.lean:17:67: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././GPL/Core.lean:20:76: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [6654/6660] Built GPL.Duality
+✔ [6655/6660] Built GPL.Stability
+✔ [6656/6660] Built GPL.ComparativeStatics
+⚠ [6657/6660] Built GPL.Cubature
+warning: ././././GPL/Cubature.lean:104:39: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ././././GPL/Cubature.lean:124:47: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ././././GPL/Cubature.lean:107:48: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././GPL/Cubature.lean:108:44: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././GPL/Cubature.lean:111:50: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././GPL/Cubature.lean:112:44: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././GPL/Cubature.lean:104:39: 'ring' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././GPL/Cubature.lean:124:47: 'ring' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [6658/6660] Built GPL.Bellman
+warning: ././././GPL/Bellman.lean:118:12: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: ././././GPL/Bellman.lean:221:60: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ././././GPL/Bellman.lean:221:60: 'ring' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././GPL/Bellman.lean:235:4: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+✔ [6659/6660] Built GPL
+Build completed successfully.

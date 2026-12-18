@@ -2,7 +2,7 @@
 
 Source: Andrea Molent, *Real options with endogenous technical expiry: a hybrid numerical approach to LPG conversion*, `GPL_revisione_terminologica_verificata.zip`, journal/manuscript108.tex and journal/supplement108.tex. Source hashes are in `SOURCE_SHA256.txt`.
 
-Every declaration listed below is a **candidate proof script, not yet checked by Lean**. The map is by theorem name in the manuscript, not by an unstable revision-specific equation number alone. A finite specialization is not the continuous-state theorem.
+All 50 theorem declarations in the six modules passed the Lean build and axiom audit at commit `a071a6e` on 18 December 2026. This map describes the intended correspondence; machine checking does not independently establish that each statement is equivalent to its manuscript counterpart. Author review of that correspondence is a separate step. The map is by theorem name in the manuscript, not by an unstable revision-specific equation number alone. A finite specialization is not the continuous-state theorem.
 
 | Manuscript result | Lean file and principal declarations | Exact coverage and boundary |
 |---|---|---|
