@@ -1,0 +1,40 @@
+info: mathlib: cloning https://github.com/leanprover-community/mathlib4.git
+info: mathlib: checking out revision 'c44e0c8ee63ca166450922a373c7409c5d26b00b'
+info: plausible: cloning https://github.com/leanprover-community/plausible
+info: plausible: checking out revision '77e08eddc486491d7b9e470926b3dbe50319451a'
+info: LeanSearchClient: cloning https://github.com/leanprover-community/LeanSearchClient
+info: LeanSearchClient: checking out revision '25078369972d295301f5a1e53c3e5850cf6d9d4c'
+info: importGraph: cloning https://github.com/leanprover-community/import-graph
+info: importGraph: checking out revision 'e6a9f0f5ee3ccf7443a0070f92b62f8db12ae82b'
+info: proofwidgets: cloning https://github.com/leanprover-community/ProofWidgets4
+info: proofwidgets: checking out revision 'c4919189477c3221e6a204008998b0d724f49904'
+info: aesop: cloning https://github.com/leanprover-community/aesop
+info: aesop: checking out revision '5d50b08dedd7d69b3d9b3176e0d58a23af228884'
+info: Qq: cloning https://github.com/leanprover-community/quote4
+info: Qq: checking out revision 'fa4f7f15d97591a9cf3aa7724ba371c7fc6dda02'
+info: batteries: cloning https://github.com/leanprover-community/batteries
+info: batteries: checking out revision 'f5d04a9c4973d401c8c92500711518f7c656f034'
+info: Cli: cloning https://github.com/leanprover/lean4-cli
+info: Cli: checking out revision '02dbd02bc00ec4916e99b04b2245b30200e200d0'
+✔ [2/12] Built Cache.Lean
+✔ [3/12] Built Cache.Lean:c.o
+✔ [4/12] Built Cache.IO
+✔ [5/12] Built Cache.Hashing
+✔ [6/12] Built Cache.Requests
+✔ [7/12] Built Cache.Hashing:c.o
+✔ [8/12] Built Cache.IO:c.o
+✔ [9/12] Built Cache.Main
+✔ [10/12] Built Cache.Requests:c.o
+✔ [11/12] Built Cache.Main:c.o
+✔ [12/12] Built cache
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0100  1.04M 100  1.04M   0      0  2.47M      0                              0100  1.04M 100  1.04M   0      0  2.47M      0                              0100  1.04M 100  1.04M   0      0  2.47M      0                              0
+
+installing leantar 0.1.15
+Attempting to download 6641 file(s)
+Downloaded: 1 file(s) [attempted 1/6641 = 0%]Downloaded: 84 file(s) [attempted 84/6641 = 1%]Downloaded: 200 file(s) [attempted 200/6641 = 3%]Downloaded: 334 file(s) [attempted 334/6641 = 5%]Downloaded: 471 file(s) [attempted 471/6641 = 7%]Downloaded: 604 file(s) [attempted 604/6641 = 9%]Downloaded: 735 file(s) [attempted 735/6641 = 11%]Downloaded: 875 file(s) [attempted 875/6641 = 13%]Downloaded: 1010 file(s) [attempted 1010/6641 = 15%]Downloaded: 1141 file(s) [attempted 1141/6641 = 17%]Downloaded: 1272 file(s) [attempted 1272/6641 = 19%]Downloaded: 1410 file(s) [attempted 1410/6641 = 21%]Downloaded: 1540 file(s) [attempted 1540/6641 = 23%]Downloaded: 1671 file(s) [attempted 1671/6641 = 25%]Downloaded: 1804 file(s) [attempted 1804/6641 = 27%]Downloaded: 1931 file(s) [attempted 1931/6641 = 29%]Downloaded: 2072 file(s) [attempted 2072/6641 = 31%]Downloaded: 2205 file(s) [attempted 2205/6641 = 33%]Downloaded: 2343 file(s) [attempted 2343/6641 = 35%]Downloaded: 2474 file(s) [attempted 2474/6641 = 37%]Downloaded: 2609 file(s) [attempted 2609/6641 = 39%]Downloaded: 2742 file(s) [attempted 2742/6641 = 41%]Downloaded: 2870 file(s) [attempted 2870/6641 = 43%]Downloaded: 3007 file(s) [attempted 3007/6641 = 45%]Downloaded: 3141 file(s) [attempted 3141/6641 = 47%]Downloaded: 3272 file(s) [attempted 3272/6641 = 49%]Downloaded: 3405 file(s) [attempted 3405/6641 = 51%]Downloaded: 3540 file(s) [attempted 3540/6641 = 53%]Downloaded: 3668 file(s) [attempted 3668/6641 = 55%]Downloaded: 3808 file(s) [attempted 3808/6641 = 57%]Downloaded: 3939 file(s) [attempted 3939/6641 = 59%]Downloaded: 4074 file(s) [attempted 4074/6641 = 61%]Downloaded: 4209 file(s) [attempted 4209/6641 = 63%]Downloaded: 4345 file(s) [attempted 4345/6641 = 65%]Downloaded: 4481 file(s) [attempted 4481/6641 = 67%]Downloaded: 4617 file(s) [attempted 4617/6641 = 69%]Downloaded: 4750 file(s) [attempted 4750/6641 = 71%]Downloaded: 4883 file(s) [attempted 4883/6641 = 73%]Downloaded: 5005 file(s) [attempted 5005/6641 = 75%]Downloaded: 5140 file(s) [attempted 5140/6641 = 77%]Downloaded: 5271 file(s) [attempted 5271/6641 = 79%]Downloaded: 5409 file(s) [attempted 5409/6641 = 81%]Downloaded: 5544 file(s) [attempted 5544/6641 = 83%]Downloaded: 5679 file(s) [attempted 5679/6641 = 85%]Downloaded: 5814 file(s) [attempted 5814/6641 = 87%]Downloaded: 5947 file(s) [attempted 5947/6641 = 89%]Downloaded: 6080 file(s) [attempted 6080/6641 = 91%]Downloaded: 6218 file(s) [attempted 6218/6641 = 93%]Downloaded: 6355 file(s) [attempted 6355/6641 = 95%]Downloaded: 6491 file(s) [attempted 6491/6641 = 97%]Downloaded: 6624 file(s) [attempted 6624/6641 = 99%]Downloaded: 6641 file(s) [attempted 6641/6641 = 100%] (100% success)
+Decompressing 6641 file(s)
+Unpacked in 18516 ms
+Completed successfully!
